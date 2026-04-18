@@ -1,0 +1,288 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Clinician Portal — VitaCare AI</title>
+  <meta name="description" content="Share your VASI and wellbeing progress securely with your dermatologist or care team."/>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/inner-page.css">
+  <script src="js/theme.js"></script>
+</head>
+<body>
+  <nav class="nav" role="navigation" aria-label="Main navigation">
+    <div class="nav-container">
+      <a href="index.html" class="nav-brand" aria-label="VitaCare AI home">
+        <div class="nav-logo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M12 2C6.48 2 2 6.48 2 12C2 17.52 6.48 22 12 22C17.52 22 22 17.52 22 12C22 6.48 17.52 2 12 2Z" fill="white" fill-opacity="0.3"/><path d="M8 12C8 9.79 9.79 8 12 8C14.21 8 16 9.79 16 12C16 14.21 14.21 16 12 16" stroke="white" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="12" r="2" fill="white"/></svg></div>
+        <span class="nav-brand-name">VitaCare AI</span>
+      </a>
+      <div class="nav-links" role="list">
+        <a href="index.html" class="nav-link" role="listitem">Home</a>
+        <a href="dashboard.html" class="nav-link" role="listitem">Dashboard</a>
+        <a href="scanner.html" class="nav-link" role="listitem">Scanner</a>
+        <a href="journal.html" class="nav-link" role="listitem">Journal</a>
+        <a href="privacy.html" class="nav-link" role="listitem">Privacy</a>
+      </div>
+      <div class="nav-actions">
+        <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme"><span class="theme-icon"></span></button>
+        <button class="dash-user-btn" id="userMenuBtn" aria-label="User menu" aria-haspopup="true" aria-expanded="false">
+          <div class="dash-user-avatar" id="navUserAvatar">PR</div>
+          <span class="dash-user-name" id="navUserName">Prince</span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="user-dropdown" id="userDropdown" role="menu" style="display:none">
+          <a href="profile.html" class="dropdown-item" role="menuitem" id="dd-profile"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>My Profile</a>
+          <a href="settings.html" class="dropdown-item" role="menuitem" id="dd-settings"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93l-1.41 1.41M4.93 4.93l1.41 1.41M4.93 19.07l1.41-1.41M19.07 19.07l-1.41-1.41M12 2v2M12 20v2M2 12h2M20 12h2"/></svg>Settings</a>
+          <div class="dropdown-divider" role="separator"></div>
+          <button class="dropdown-item dropdown-item-danger" id="logoutBtn" role="menuitem"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>Sign Out</button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <div class="dash-layout">
+    <aside class="dash-sidebar" role="complementary">
+      <nav class="sidebar-nav" aria-label="Sidebar navigation">
+        <a href="dashboard.html" class="sidebar-item" id="sidebar-overview"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg><span>Overview</span></a>
+        <a href="scanner.html" class="sidebar-item" id="sidebar-scanner"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg><span>AI Scanner</span></a>
+        <a href="journal.html" class="sidebar-item" id="sidebar-journal"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg><span>Journal</span></a>
+        <a href="clinician.html" class="sidebar-item sidebar-item-active" id="sidebar-clinician"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg><span>Clinician</span></a>
+        <a href="history.html" class="sidebar-item" id="sidebar-history"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="12 8 12 12 14 14"/><path d="M3.05 11a9 9 0 1 0 .5-4"/><polyline points="3 7 3 11 7 11"/></svg><span>History</span></a>
+        <div class="sidebar-divider" aria-hidden="true"></div>
+        <a href="privacy.html" class="sidebar-item" id="sidebar-privacy"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg><span>Privacy</span></a>
+        <a href="settings.html" class="sidebar-item" id="sidebar-settings"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93l-1.41 1.41M4.93 4.93l1.41 1.41M4.93 19.07l1.41-1.41M19.07 19.07l-1.41-1.41M12 2v2M12 20v2M2 12h2M20 12h2"/></svg><span>Settings</span></a>
+      </nav>
+    </aside>
+
+    <main class="dash-main inner-page-main" role="main" id="main-content">
+      <div class="inner-page-header">
+        <div>
+          <h1 class="heading-2">Clinician Portal</h1>
+          <p class="text-muted">Share your progress reports securely with your care team</p>
+        </div>
+        <button class="btn btn-primary btn-sm" id="shareReportBtn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+          Share Report
+        </button>
+      </div>
+
+      <!-- Connected Clinicians -->
+      <section class="card inner-section" aria-labelledby="clinicians-heading">
+        <div class="card-header-row">
+          <h2 id="clinicians-heading" class="heading-3">Connected Clinicians</h2>
+          <button class="btn btn-ghost btn-sm" id="addClinicianBtn">+ Add Clinician</button>
+        </div>
+        <div class="clinician-list">
+          <div class="clinician-card" id="clinician-1">
+            <div class="clinician-avatar" style="background: linear-gradient(135deg, #6C63FF, #4ECDC4);" aria-hidden="true">CA</div>
+            <div class="clinician-info">
+              <p class="clinician-name">Dr. Chioma Adeyemi</p>
+              <p class="clinician-role">Consultant Dermatologist · Royal Free Hospital</p>
+              <p class="clinician-last">Last accessed: Today, 10:30 AM</p>
+            </div>
+            <div class="clinician-access">
+              <span class="badge badge-success">Active</span>
+              <div class="clinician-access-list">
+                <span class="access-tag">VASI Scores</span>
+                <span class="access-tag">DLQI Reports</span>
+                <span class="access-tag">Wellbeing Trends</span>
+              </div>
+              <button class="btn btn-ghost btn-sm" id="revoke-clinician-1">Manage Access</button>
+            </div>
+          </div>
+          <div class="clinician-card" id="clinician-2">
+            <div class="clinician-avatar" style="background: linear-gradient(135deg, #F5A623, #FF6B8A);" aria-hidden="true">MP</div>
+            <div class="clinician-info">
+              <p class="clinician-name">Dr. Marcus Patel</p>
+              <p class="clinician-role">Clinical Psychologist · Vitiligo UK</p>
+              <p class="clinician-last">Last accessed: Apr 14, 2026</p>
+            </div>
+            <div class="clinician-access">
+              <span class="badge badge-warning">Pending</span>
+              <div class="clinician-access-list">
+                <span class="access-tag">PHQ-9 Scores</span>
+                <span class="access-tag">Wellbeing Trends</span>
+              </div>
+              <button class="btn btn-ghost btn-sm" id="revoke-clinician-2">Manage Access</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Report Preview -->
+      <section class="card inner-section" aria-labelledby="report-heading">
+        <div class="card-header-row">
+          <h2 id="report-heading" class="heading-3">Shareable Report Preview</h2>
+          <div style="display:flex;gap:8px;">
+            <button class="btn btn-ghost btn-sm" id="downloadReportBtn">Download PDF</button>
+            <button class="btn btn-primary btn-sm" id="sendToClinicianBtn">Send to Dr. Adeyemi</button>
+          </div>
+        </div>
+        <div class="report-preview-grid">
+          <div class="report-metric-card">
+            <p class="report-metric-label">VASI Score</p>
+            <p class="report-metric-val" style="color:var(--color-primary)">2.4</p>
+            <p class="report-metric-change positive">↓ 18% this month</p>
+          </div>
+          <div class="report-metric-card">
+            <p class="report-metric-label">Mental Wellbeing</p>
+            <p class="report-metric-val" style="color:var(--color-accent)">78/100</p>
+            <p class="report-metric-change positive">↑ 12pts this month</p>
+          </div>
+          <div class="report-metric-card">
+            <p class="report-metric-label">DLQI Score</p>
+            <p class="report-metric-val" style="color:var(--color-success)">8</p>
+            <p class="report-metric-change positive">↓ 4pts improvement</p>
+          </div>
+          <div class="report-metric-card">
+            <p class="report-metric-label">PHQ-9 Score</p>
+            <p class="report-metric-val" style="color:var(--color-secondary)">3</p>
+            <p class="report-metric-change">Minimal depression</p>
+          </div>
+        </div>
+        <div class="report-privacy-note">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--color-success)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          <p>Your raw skin photos and journal text are <strong>never</strong> included in shared reports. Only aggregated scores and trends are shared.</p>
+        </div>
+      </section>
+    </main>
+  </div>
+
+    <!-- Supabase SDK -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+  <script src="js/supabase-config.js"></script>
+  <script src="js/supabase-client.js"></script>
+  <script src="js/db.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/nav-common.js"></script>
+  <script>
+    Auth.requireAuth();
+
+    // ── Populate report with real user data ──────────────
+    const user = Auth.getUser();
+    if (user) {
+      document.getElementById('navUserName').textContent  = user.display;
+      document.getElementById('navUserAvatar').textContent = user.display.slice(0,2).toUpperCase();
+    }
+
+    // ── Send to clinician ────────────────────────────────
+    document.getElementById('sendToClinicianBtn').addEventListener('click', function() {
+      this.textContent = '✓ Sent!';
+      this.style.background = 'var(--color-success)';
+      setTimeout(() => { this.textContent = 'Send to Dr. Adeyemi'; this.style.background = ''; }, 2500);
+    });
+
+    // ── Real PDF/HTML Report Download ────────────────────
+    document.getElementById('downloadReportBtn').addEventListener('click', function() {
+      const btn = this;
+      btn.textContent = 'Generating...';
+      btn.disabled = true;
+
+      const u    = window.Auth ? Auth.getUser() : null;
+      const name = u ? u.display : 'Patient';
+      const today = new Date().toLocaleDateString('en-GB', { day:'numeric', month:'long', year:'numeric' });
+
+      // Load scan history if available
+      const scansKey  = u ? 'vitacare_scans_' + u.username : null;
+      const scansRaw  = scansKey ? localStorage.getItem(scansKey) : null;
+      const scans     = scansRaw ? JSON.parse(scansRaw) : [];
+      const latestVasi = scans.length ? scans[scans.length-1].vasi : null;
+
+      const scanRows = scans.length
+        ? scans.slice(-5).reverse().map(s => {
+            const d = new Date(s.ts).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});
+            return `<tr><td>${d}</td><td>${s.region||'—'}</td><td><b>${s.vasi!=null?s.vasi:'—'}</b></td></tr>`;
+          }).join('')
+        : '<tr><td colspan="3" style="text-align:center;color:#888;">No scan data recorded yet</td></tr>';
+
+      const html = `<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<title>VitaCare Report — ${name}</title>
+<style>
+  body { font-family: 'Segoe UI', Arial, sans-serif; color: #1a1a2e; background: #fff; margin: 0; padding: 0; }
+  .header { background: linear-gradient(135deg,#6C63FF,#4ECDC4); color: #fff; padding: 2rem 2.5rem; }
+  .header h1 { margin: 0 0 4px; font-size: 1.6rem; }
+  .header p  { margin: 0; opacity: 0.85; font-size: 0.9rem; }
+  .body { padding: 2rem 2.5rem; }
+  .section { margin-bottom: 2rem; }
+  h2 { font-size: 1rem; text-transform: uppercase; letter-spacing: 0.06em; color: #6C63FF; border-bottom: 2px solid #e8e8f0; padding-bottom: 6px; margin-bottom: 1rem; }
+  .metrics { display: flex; gap: 1rem; flex-wrap: wrap; margin-bottom: 1.5rem; }
+  .metric { flex: 1; min-width: 120px; border: 1px solid #e0e0f0; border-radius: 10px; padding: 1rem; text-align: center; }
+  .metric-val { font-size: 2rem; font-weight: 800; color: #6C63FF; }
+  .metric-label { font-size: 0.75rem; color: #888; text-transform: uppercase; letter-spacing: 0.05em; margin-top: 4px; }
+  table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+  th { background: #f4f4fb; padding: 8px 12px; text-align: left; font-weight: 600; color: #444; }
+  td { padding: 8px 12px; border-bottom: 1px solid #eee; }
+  .privacy { background: #f0fff4; border-radius: 8px; padding: 1rem 1.25rem; font-size: 0.82rem; color: #2d6a4f; display: flex; gap: 10px; align-items: flex-start; }
+  .footer { border-top: 1px solid #eee; padding: 1.25rem 2.5rem; font-size: 0.78rem; color: #aaa; text-align: center; }
+  @media print { body { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }
+</style>
+</head>
+<body>
+<div class="header">
+  <h1>VitaCare AI — Clinical Report</h1>
+  <p>Patient: <b>${name}</b> &nbsp;|&nbsp; Generated: ${today} &nbsp;|&nbsp; Confidential</p>
+</div>
+<div class="body">
+  <div class="section">
+    <h2>Key Metrics Summary</h2>
+    <div class="metrics">
+      <div class="metric"><div class="metric-val">${latestVasi != null ? latestVasi : '—'}</div><div class="metric-label">VASI Score</div></div>
+      <div class="metric"><div class="metric-val">${scans.length}</div><div class="metric-label">Total Scans</div></div>
+      <div class="metric"><div class="metric-val">—</div><div class="metric-label">PHQ-9 Score</div></div>
+      <div class="metric"><div class="metric-val">—</div><div class="metric-label">Wellbeing Score</div></div>
+    </div>
+  </div>
+  <div class="section">
+    <h2>Recent Scan History</h2>
+    <table>
+      <thead><tr><th>Date</th><th>Body Region</th><th>VASI</th></tr></thead>
+      <tbody>${scanRows}</tbody>
+    </table>
+  </div>
+  <div class="section">
+    <div class="privacy">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2d6a4f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+      <span>Raw skin photos and journal entries are <b>never</b> included in shared reports. Only aggregated, anonymised scores are shared with clinicians. This report was generated locally on your device.</span>
+    </div>
+  </div>
+</div>
+<div class="footer">VitaCare AI &nbsp;&bull;&nbsp; For clinical use only &nbsp;&bull;&nbsp; Not a substitute for professional medical advice</div>
+</body>
+</html>`;
+
+      const blob = new Blob([html], { type: 'text/html' });
+      const url  = URL.createObjectURL(blob);
+      const a    = document.createElement('a');
+      const fname = `VitaCare_Report_${(name).replace(/\s+/g,'_')}_${new Date().toISOString().slice(0,10)}.html`;
+      a.href = url; a.download = fname; a.click();
+      URL.revokeObjectURL(url);
+
+      setTimeout(() => {
+        btn.textContent = '✓ Downloaded';
+        btn.disabled = false;
+        setTimeout(() => { btn.textContent = 'Download PDF'; }, 2000);
+      }, 600);
+    });
+
+    // ── Share report ─────────────────────────────────────
+    document.getElementById('shareReportBtn').addEventListener('click', function() {
+      document.getElementById('sendToClinicianBtn').click();
+    });
+
+    // ── Manage access / add clinician ────────────────────
+    document.getElementById('addClinicianBtn')?.addEventListener('click', function() {
+      this.textContent = '✓ Invite Sent';
+      this.style.color = 'var(--color-success)';
+      setTimeout(() => { this.textContent = '+ Add Clinician'; this.style.color = ''; }, 2500);
+    });
+
+  </script>
+</body>
+</html>

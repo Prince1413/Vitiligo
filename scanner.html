@@ -1,0 +1,293 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Skin Scanner — VitaCare AI</title>
+  <meta name="description" content="Capture standardized vitiligo skin images with AR-guided overlays for clinical-grade VASI scoring." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/scanner.css">
+  <script src="js/theme.js"></script>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav class="nav" role="navigation" aria-label="Main navigation">
+    <div class="nav-container">
+      <a href="index.html" class="nav-brand" aria-label="VitaCare AI home">
+        <div class="nav-logo" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M12 2C6.48 2 2 6.48 2 12C2 17.52 6.48 22 12 22C17.52 22 22 17.52 22 12C22 6.48 17.52 2 12 2Z" fill="white" fill-opacity="0.3"/><path d="M8 12C8 9.79 9.79 8 12 8C14.21 8 16 9.79 16 12C16 14.21 14.21 16 12 16" stroke="white" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="12" r="2" fill="white"/></svg>
+        </div>
+        <span class="nav-brand-name">VitaCare AI</span>
+      </a>
+      <div class="nav-links" role="list">
+        <a href="index.html" class="nav-link" role="listitem">Home</a>
+        <a href="dashboard.html" class="nav-link" role="listitem">Dashboard</a>
+        <a href="scanner.html" class="nav-link active" role="listitem">Scanner</a>
+        <a href="journal.html" class="nav-link" role="listitem">Journal</a>
+        <a href="privacy.html" class="nav-link" role="listitem">Privacy</a>
+      </div>
+      <div class="nav-actions">
+        <button class="theme-toggle" id="themeToggleScanner" aria-label="Toggle theme">
+          <span class="theme-icon"></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="scanner-layout page-top">
+    
+    <!-- Left Panel: Instructions + Body Map -->
+    <aside class="scanner-sidebar" aria-label="Scanner instructions and body map">
+      <div class="scanner-sidebar-content">
+        <div class="label-tag mb-4">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/></svg>
+          AI Scanner
+        </div>
+        <h1 class="heading-2 mb-2">Skin Image Capture</h1>
+        <p class="scanner-intro">Capture a standardized image using our AR-guided system. Consistent photography ensures accurate VASI scoring over time.</p>
+
+        <!-- Checklist -->
+        <div class="scanner-checklist" role="region" aria-labelledby="checklist-heading">
+          <h2 id="checklist-heading" class="scanner-checklist-title">Preparation Checklist</h2>
+          <div class="check-item" id="check-distance">
+            <div class="check-status check-pending" aria-label="Pending"></div>
+            <div class="check-text">
+              <p class="check-name">Distance</p>
+              <p class="check-hint">Hold phone 30–40 cm from skin</p>
+            </div>
+          </div>
+          <div class="check-item" id="check-light">
+            <div class="check-status check-pending" aria-label="Pending"></div>
+            <div class="check-text">
+              <p class="check-name">Lighting</p>
+              <p class="check-hint">Even, natural or white light — no shadows</p>
+            </div>
+          </div>
+          <div class="check-item" id="check-frame">
+            <div class="check-status check-pending" aria-label="Pending"></div>
+            <div class="check-text">
+              <p class="check-name">Framing</p>
+              <p class="check-hint">Center the patch within the oval guide</p>
+            </div>
+          </div>
+          <div class="check-item" id="check-steady">
+            <div class="check-status check-pending" aria-label="Pending"></div>
+            <div class="check-text">
+              <p class="check-name">Steady Hands</p>
+              <p class="check-hint">Hold still for 2 seconds when capturing</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Body Map for region selection -->
+        <div class="scanner-bodymap-section" role="region" aria-labelledby="bodymap-select-heading">
+          <h2 id="bodymap-select-heading" class="scanner-checklist-title">Select Scan Region</h2>
+          <p class="check-hint mb-4">Tap a body area to select your scan target</p>
+          <div class="interactive-bodymap-wrap">
+            <svg class="interactive-bodymap" viewBox="0 0 120 280" role="img" aria-label="Interactive body map — click to select scan region">
+              <!-- Head -->
+              <ellipse cx="60" cy="26" rx="18" ry="20" class="bodymap-region" data-region="head" id="bmap-head" role="button" tabindex="0" aria-label="Head region" aria-pressed="false" fill="var(--bmap-skin)"/>
+              <!-- Neck -->
+              <rect x="54" y="44" width="12" height="12" rx="4" class="bodymap-region" data-region="neck" id="bmap-neck" role="button" tabindex="0" aria-label="Neck region" aria-pressed="false" fill="var(--bmap-skin)"/>
+              <!-- Torso -->
+              <rect x="40" y="54" width="40" height="62" rx="8" class="bodymap-region" data-region="torso" id="bmap-torso" role="button" tabindex="0" aria-label="Torso region" aria-pressed="false" fill="var(--bmap-skin)"/>
+              <!-- Left arm -->
+              <rect x="14" y="54" width="24" height="58" rx="8" class="bodymap-region" data-region="left-arm" id="bmap-left-arm" role="button" tabindex="0" aria-label="Left arm region" aria-pressed="false" fill="var(--bmap-skin)"/>
+              <!-- Right arm -->
+              <rect x="82" y="54" width="24" height="58" rx="8" class="bodymap-region" data-region="right-arm" id="bmap-right-arm" role="button" tabindex="0" aria-label="Right arm region" aria-pressed="false" fill="var(--bmap-skin)"/>
+              <!-- Left hand -->
+              <ellipse cx="26" cy="122" rx="10" ry="7" class="bodymap-region" data-region="left-hand" id="bmap-left-hand" role="button" tabindex="0" aria-label="Left hand region" aria-pressed="false" fill="var(--bmap-skin)"/>
+              <!-- Right hand -->
+              <ellipse cx="94" cy="122" rx="10" ry="7" class="bodymap-region" data-region="right-hand" id="bmap-right-hand" role="button" tabindex="0" aria-label="Right hand region" aria-pressed="false" fill="var(--bmap-skin)"/>
+              <!-- Left leg -->
+              <rect x="42" y="114" width="18" height="86" rx="8" class="bodymap-region" data-region="left-leg" id="bmap-left-leg" role="button" tabindex="0" aria-label="Left leg region" aria-pressed="false" fill="var(--bmap-skin)"/>
+              <!-- Right leg -->
+              <rect x="62" y="114" width="18" height="86" rx="8" class="bodymap-region" data-region="right-leg" id="bmap-right-leg" role="button" tabindex="0" aria-label="Right leg region" aria-pressed="false" fill="var(--bmap-skin)"/>
+              <!-- Feet -->
+              <ellipse cx="51" cy="206" rx="12" ry="6" class="bodymap-region" data-region="left-foot" id="bmap-left-foot" role="button" tabindex="0" aria-label="Left foot" aria-pressed="false" fill="var(--bmap-skin)"/>
+              <ellipse cx="71" cy="206" rx="12" ry="6" class="bodymap-region" data-region="right-foot" id="bmap-right-foot" role="button" tabindex="0" aria-label="Right foot" aria-pressed="false" fill="var(--bmap-skin)"/>
+              <!-- Existing lesion markers -->
+              <ellipse cx="60" cy="22" rx="7" ry="5" fill="rgba(255,255,255,0.55)" class="existing-lesion" pointer-events="none"/>
+              <ellipse cx="58" cy="68" rx="9" ry="6" fill="rgba(255,255,255,0.50)" class="existing-lesion" pointer-events="none"/>
+              <ellipse cx="22" cy="82" rx="6" ry="4" fill="rgba(255,255,255,0.45)" class="existing-lesion" pointer-events="none"/>
+            </svg>
+            <div class="bodymap-selected-label" id="selectedRegionLabel" aria-live="polite">No region selected</div>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Center: Camera Viewfinder -->
+    <main class="scanner-main" role="main" id="main-content">
+
+      <!-- Camera UI -->
+      <div class="camera-container" id="cameraContainer" aria-label="Camera viewfinder">
+        <!-- Video feed -->
+        <video class="camera-video" id="cameraVideo" autoplay playsinline muted aria-label="Camera feed"></video>
+
+        <!-- AR Overlays -->
+        <div class="camera-overlay" aria-hidden="true">
+          <!-- Guide oval/ellipse -->
+          <div class="ar-guide-oval" id="arGuideOval">
+            <svg viewBox="0 0 300 320" class="ar-oval-svg">
+              <defs>
+                <mask id="ovalCutout">
+                  <rect width="300" height="320" fill="white"/>
+                  <ellipse cx="150" cy="160" rx="110" ry="130" fill="black"/>
+                </mask>
+              </defs>
+              <rect width="300" height="320" fill="rgba(0,0,0,0.45)" mask="url(#ovalCutout)"/>
+              <ellipse cx="150" cy="160" rx="110" ry="130" fill="none" stroke="#6C63FF" stroke-width="2.5" stroke-dasharray="10 6" class="ar-oval-border"/>
+              <!-- Corner markers -->
+              <rect x="38" y="28" width="20" height="4" rx="2" fill="#6C63FF"/>
+              <rect x="38" y="28" width="4" height="20" rx="2" fill="#6C63FF"/>
+              <rect x="242" y="28" width="20" height="4" rx="2" fill="#6C63FF"/>
+              <rect x="258" y="28" width="4" height="20" rx="2" fill="#6C63FF"/>
+              <rect x="38" y="288" width="20" height="4" rx="2" fill="#6C63FF"/>
+              <rect x="38" y="288" width="4" height="-20" rx="2" fill="#6C63FF"/>
+              <rect x="38" y="272" width="4" height="20" rx="2" fill="#6C63FF"/>
+              <rect x="242" y="288" width="20" height="4" rx="2" fill="#6C63FF"/>
+              <rect x="258" y="272" width="4" height="20" rx="2" fill="#6C63FF"/>
+            </svg>
+          </div>
+
+          <!-- HUD Indicators -->
+          <div class="ar-hud-top" id="arHudTop">
+            <div class="ar-indicator" id="distanceIndicator">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+              <span id="distanceText">Move closer</span>
+            </div>
+            <div class="ar-indicator ar-indicator-stable" id="lightingIndicator">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+              <span>Good lighting</span>
+            </div>
+            <div class="ar-indicator" id="focusIndicator">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              <span id="focusText">Focusing...</span>
+            </div>
+          </div>
+
+          <!-- VASI region label overlay -->
+          <div class="ar-region-badge" id="arRegionBadge" aria-live="polite">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            <span id="arRegionText">No region selected</span>
+          </div>
+
+          <!-- Stability indicator -->
+          <div class="ar-stability" id="arStability" aria-live="polite">
+            <div class="stability-bar">
+              <div class="stability-fill" id="stabilityFill" style="width: 65%"></div>
+            </div>
+            <span class="stability-label">Stability</span>
+          </div>
+        </div>
+
+        <!-- Camera not active placeholder -->
+        <div class="camera-placeholder" id="cameraPlaceholder" aria-label="Camera preview inactive">
+          <div class="placeholder-content">
+            <div class="placeholder-icon animate-pulse-glow">
+              <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="var(--color-primary)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+            </div>
+            <p class="placeholder-title">Camera Ready</p>
+            <p class="placeholder-hint">Press "Start Scan" to activate your camera with AR guidance</p>
+          </div>
+
+          <!-- Static AR demonstration overlay on placeholder -->
+          <div class="demo-overlay" aria-hidden="true">
+            <svg viewBox="0 0 300 320" class="demo-ar-svg">
+              <rect width="300" height="320" fill="rgba(15,14,26,0.6)"/>
+              <ellipse cx="150" cy="160" rx="110" ry="130" fill="rgba(108,99,255,0.06)" stroke="#6C63FF" stroke-width="2" stroke-dasharray="10 6"/>
+              <text x="150" y="165" font-family="Inter, sans-serif" font-size="13" fill="rgba(139,132,255,0.7)" text-anchor="middle">Position skin here</text>
+              <!-- Distance guide -->
+              <line x1="40" y1="30" x2="260" y2="30" stroke="rgba(139,132,255,0.25)" stroke-width="1" stroke-dasharray="4 4"/>
+              <text x="150" y="22" font-family="Inter, sans-serif" font-size="10" fill="rgba(139,132,255,0.5)" text-anchor="middle">← 30–40cm from skin →</text>
+            </svg>
+          </div>
+        </div>
+
+        <!-- Capture Controls -->
+        <div class="camera-controls" role="group" aria-label="Camera controls">
+          <button class="ctrl-btn" id="galleryBtn" aria-label="Choose from gallery">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+          </button>
+
+          <button class="capture-btn" id="captureBtn" aria-label="Capture image">
+            <div class="capture-ring" aria-hidden="true"></div>
+          </button>
+
+          <button class="ctrl-btn ctrl-btn-active" id="startScanBtn" aria-label="Start camera scan" title="Start scan">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Analysis Result Panel (shown after capture) -->
+      <div class="analysis-panel" id="analysisPanel" style="display:none" role="status" aria-live="polite" aria-label="Analysis results">
+        <div class="analysis-loading" id="analysisLoading">
+          <div class="analysis-spinner" aria-hidden="true"></div>
+          <p class="analysis-loading-text">YOLO-UNet++ analyzing your image...</p>
+          <p class="analysis-subtext">Running segmentation on-device · No data uploaded</p>
+          <div class="analysis-progress-track">
+            <div class="analysis-progress-fill" id="analysisFill" style="width:0%"></div>
+          </div>
+        </div>
+        <div class="analysis-result" id="analysisResult" style="display:none">
+          <div class="result-header">
+            <div class="result-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--color-success)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            </div>
+            <h3 class="result-title">Analysis Complete</h3>
+          </div>
+          <div class="result-metrics">
+            <div class="result-metric">
+              <span class="result-metric-val" id="vasiResult">2.4</span>
+              <span class="result-metric-label">VASI Score</span>
+            </div>
+            <div class="result-metric">
+              <span class="result-metric-val" style="font-size: var(--font-size-xl);" id="coverageResult">8.3%</span>
+              <span class="result-metric-label">Area Coverage</span>
+            </div>
+            <div class="result-metric">
+              <span class="result-metric-val" style="color: var(--color-success); font-size:var(--font-size-xl);">↓ 0.3</span>
+              <span class="result-metric-label">vs. Last Scan</span>
+            </div>
+          </div>
+          <p class="result-note">Scan processed entirely on your device. No images were uploaded.</p>
+          <div class="result-actions">
+            <button class="btn btn-primary btn-sm" id="saveResultBtn">Save to History</button>
+            <button class="btn btn-ghost btn-sm" id="retakeBtn">Retake</button>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- Right Panel: Scan History -->
+    <aside class="scanner-history" aria-labelledby="history-heading">
+      <h2 id="history-heading" class="scanner-checklist-title">Scan History</h2>
+      <div class="history-list" role="list" id="scanHistoryList">
+        <!-- Populated by scanner.js from localStorage -->
+      </div>
+
+      <!-- Privacy notice -->
+      <div class="scanner-privacy-note" role="note">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--color-success)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        <p>All images are processed on-device. Photos are never uploaded to any server.</p>
+      </div>
+    </aside>
+  </div>
+
+    <!-- Supabase SDK -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+  <script src="js/supabase-config.js"></script>
+  <script src="js/supabase-client.js"></script>
+  <script src="js/db.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/scanner.js"></script>
+  <script>if(window.Auth) Auth.requireAuth();</script>
+</body>
+</html>

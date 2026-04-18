@@ -1,0 +1,223 @@
+/* =====================================================
+   Signup-specific styles (extends login.css)
+   ===================================================== */
+
+/* ─── Step indicator ──────────────────────────────────── */
+.signup-steps {
+  display: flex;
+  align-items: center;
+  gap: 0;
+}
+
+.signup-step {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.step-dot {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--border-color);
+  border: 2px solid var(--border-strong);
+  color: var(--text-muted);
+  font-size: var(--font-size-xs);
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all var(--transition-base);
+  flex-shrink: 0;
+}
+
+.step-label {
+  font-size: var(--font-size-xs);
+  font-weight: 600;
+  color: var(--text-muted);
+  white-space: nowrap;
+  transition: color var(--transition-fast);
+}
+
+.step-line {
+  flex: 1;
+  height: 2px;
+  background: var(--border-color);
+  margin: 0 var(--space-3);
+  border-radius: 2px;
+  transition: background var(--transition-base);
+}
+.step-line-done {
+  background: var(--gradient-primary);
+}
+
+/* Active step */
+.signup-step-active .step-dot {
+  background: var(--gradient-primary);
+  border-color: transparent;
+  color: white;
+  box-shadow: 0 0 12px rgba(108,99,255,0.4);
+}
+.signup-step-active .step-label {
+  color: var(--text-primary);
+}
+
+/* Done step */
+.signup-step-done .step-dot {
+  background: var(--color-success);
+  border-color: transparent;
+  color: white;
+}
+.signup-step-done .step-dot::before {
+  content: '✓';
+  font-size: 13px;
+}
+/* Hide number when done */
+.signup-step-done .step-dot { font-size: 0; }
+.signup-step-done .step-dot::before { font-size: 13px; }
+
+/* ─── Terms checkbox ──────────────────────────────────── */
+.su-terms {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  margin-top: var(--space-4);
+  font-size: var(--font-size-sm);
+  color: var(--text-secondary);
+  cursor: pointer;
+  line-height: var(--line-height-relaxed);
+  user-select: none;
+}
+.su-terms input[type="checkbox"] { display: none; }
+.su-terms .form-remember-track { flex-shrink: 0; margin-top: 2px; }
+
+/* Checked state for terms toggle */
+.su-terms input[type="checkbox"]:checked + .form-remember-track {
+  background: var(--gradient-primary);
+}
+.su-terms input[type="checkbox"]:checked + .form-remember-track::after {
+  transform: translateX(16px);
+}
+
+/* ─── Password strength ───────────────────────────────── */
+.pw-strength {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin-top: var(--space-2);
+}
+
+.pw-strength-bar {
+  flex: 1;
+  height: 4px;
+  background: var(--border-color);
+  border-radius: var(--radius-full);
+  overflow: hidden;
+}
+
+.pw-strength-fill {
+  height: 100%;
+  width: 0%;
+  border-radius: var(--radius-full);
+  transition: width 0.4s ease, background 0.4s ease;
+}
+
+.pw-strength-label {
+  font-size: var(--font-size-xs);
+  font-weight: 600;
+  white-space: nowrap;
+  min-width: 64px;
+  text-align: right;
+}
+
+/* ─── Required star ───────────────────────────────────── */
+.req-star { color: var(--color-danger); }
+
+/* ─── Avatar preview ──────────────────────────────────── */
+.signup-avatar-preview {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  padding: var(--space-4) var(--space-5);
+  border-radius: var(--radius-xl);
+  background: var(--color-primary-glow);
+  border: 1px solid rgba(108,99,255,0.2);
+  margin-top: var(--space-5);
+  transition: all var(--transition-fast);
+}
+
+.signup-avatar-circle {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: var(--gradient-primary);
+  color: white;
+  font-size: var(--font-size-lg);
+  font-weight: 800;
+  font-family: var(--font-display);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: var(--shadow-glow);
+  transition: all var(--transition-base);
+}
+
+.signup-avatar-label { flex: 1; min-width: 0; }
+
+.signup-avatar-name {
+  font-size: var(--font-size-base);
+  font-weight: 700;
+  color: var(--text-primary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.signup-avatar-sub {
+  font-size: var(--font-size-xs);
+  color: var(--color-primary);
+  font-weight: 500;
+  margin-top: 2px;
+}
+
+/* ─── Perks list (left panel) ─────────────────────────── */
+.signup-perks {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  padding: var(--space-6) 0;
+  flex: 1;
+}
+
+.signup-perk {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-4);
+}
+
+.signup-perk-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: var(--radius-lg);
+  background: rgba(255,255,255,0.12);
+  border: 1px solid rgba(255,255,255,0.18);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.signup-perk-title {
+  font-size: var(--font-size-sm);
+  font-weight: 700;
+  color: white;
+  line-height: 1.3;
+}
+
+.signup-perk-sub {
+  font-size: var(--font-size-xs);
+  color: rgba(255,255,255,0.6);
+  margin-top: 2px;
+  line-height: 1.5;
+}

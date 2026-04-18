@@ -1,0 +1,471 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Wellness Journal â€” VitaCare AI</title>
+  <meta name="description" content="Your serene daily journal and clinical check-in space. Write freely while our NLP gently tracks your emotional wellbeing." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/journal.css">
+  <script src="js/theme.js"></script>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav class="nav" role="navigation" aria-label="Main navigation">
+    <div class="nav-container">
+      <a href="index.html" class="nav-brand" aria-label="VitaCare AI home">
+        <div class="nav-logo" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M12 2C6.48 2 2 6.48 2 12C2 17.52 6.48 22 12 22C17.52 22 22 17.52 22 12C22 6.48 17.52 2 12 2Z" fill="white" fill-opacity="0.3"/><path d="M8 12C8 9.79 9.79 8 12 8C14.21 8 16 9.79 16 12C16 14.21 14.21 16 12 16" stroke="white" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="12" r="2" fill="white"/></svg>
+        </div>
+        <span class="nav-brand-name">VitaCare AI</span>
+      </a>
+      <div class="nav-links" role="list">
+        <a href="index.html" class="nav-link" role="listitem">Home</a>
+        <a href="dashboard.html" class="nav-link" role="listitem">Dashboard</a>
+        <a href="scanner.html" class="nav-link" role="listitem">Scanner</a>
+        <a href="journal.html" class="nav-link active" role="listitem">Journal</a>
+        <a href="privacy.html" class="nav-link" role="listitem">Privacy</a>
+      </div>
+      <div class="nav-actions">
+        <button class="theme-toggle" id="themeToggleJournal" aria-label="Toggle theme">
+          <span class="theme-icon"></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="journal-layout page-top">
+
+    <!-- Left Sidebar: Mood + Streak + Calendar -->
+    <aside class="journal-sidebar" aria-label="Journal overview and check-ins">
+      <div class="journal-sidebar-content">
+
+        <!-- Mood Check-in -->
+        <div class="mood-checkin-section" role="region" aria-labelledby="mood-heading">
+          <h2 id="mood-heading" class="journal-section-title">How are you feeling?</h2>
+          <div class="mood-grid" role="radiogroup" aria-label="Mood selection">
+            <button class="mood-btn" id="mood-great" data-mood="great" aria-pressed="false" aria-label="Great mood">
+              <span class="mood-emoji" aria-hidden="true">ðŸ˜Š</span>
+              <span class="mood-label">Great</span>
+            </button>
+            <button class="mood-btn" id="mood-okay" data-mood="okay" aria-pressed="false" aria-label="Okay mood">
+              <span class="mood-emoji" aria-hidden="true">ðŸ˜Œ</span>
+              <span class="mood-label">Okay</span>
+            </button>
+            <button class="mood-btn" id="mood-low" data-mood="low" aria-pressed="false" aria-label="Low mood">
+              <span class="mood-emoji" aria-hidden="true">ðŸ˜”</span>
+              <span class="mood-label">Low</span>
+            </button>
+            <button class="mood-btn" id="mood-anxious" data-mood="anxious" aria-pressed="false" aria-label="Anxious mood">
+              <span class="mood-emoji" aria-hidden="true">ðŸ˜°</span>
+              <span class="mood-label">Anxious</span>
+            </button>
+          </div>
+          <div class="mood-ring-wrap" aria-hidden="true">
+            <svg class="mood-ring" viewBox="0 0 120 120">
+              <circle cx="60" cy="60" r="48" fill="none" stroke="var(--border-color)" stroke-width="6"/>
+              <circle id="moodRingFill" cx="60" cy="60" r="48" fill="none" stroke="url(#moodGrad)" stroke-width="6" stroke-linecap="round" stroke-dasharray="301.6" stroke-dashoffset="301.6" transform="rotate(-90 60 60)"/>
+              <defs>
+                <linearGradient id="moodGrad" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0%" stop-color="#6C63FF"/>
+                  <stop offset="100%" stop-color="#4ECDC4"/>
+                </linearGradient>
+              </defs>
+              <text x="60" y="56" font-family="Inter, sans-serif" font-size="11" fill="var(--text-muted)" text-anchor="middle">Wellbeing</text>
+              <text id="moodRingVal" x="60" y="74" font-family="DM Sans, sans-serif" font-size="22" font-weight="700" fill="var(--text-primary)" text-anchor="middle">78</text>
+            </svg>
+          </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <!-- Streak -->
+        <div class="streak-section" role="region" aria-labelledby="streak-heading">
+          <h2 id="streak-heading" class="journal-section-title">Your Streak</h2>
+          <div class="streak-display">
+            <span class="streak-fire" aria-hidden="true">ðŸ”¥</span>
+            <div>
+              <div class="streak-num" aria-label="21 day streak">21</div>
+              <div class="streak-label-text">days in a row</div>
+            </div>
+          </div>
+          <div class="streak-calendar" role="img" aria-label="Last 14 days journaling activity">
+            <div class="cal-label">Last 14 days</div>
+            <div class="cal-grid">
+              <div class="cal-day cal-active" aria-label="Journaled"></div>
+              <div class="cal-day cal-active" aria-label="Journaled"></div>
+              <div class="cal-day cal-active" aria-label="Journaled"></div>
+              <div class="cal-day cal-active" aria-label="Journaled"></div>
+              <div class="cal-day cal-active" aria-label="Journaled"></div>
+              <div class="cal-day cal-active" aria-label="Journaled"></div>
+              <div class="cal-day cal-active" aria-label="Journaled"></div>
+              <div class="cal-day cal-active" aria-label="Journaled"></div>
+              <div class="cal-day cal-active" aria-label="Journaled"></div>
+              <div class="cal-day cal-active" aria-label="Journaled"></div>
+              <div class="cal-day cal-active" aria-label="Journaled"></div>
+              <div class="cal-day cal-active" aria-label="Journaled"></div>
+              <div class="cal-day cal-active" aria-label="Journaled"></div>
+              <div class="cal-day cal-today" aria-label="Today â€” journaling now"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <!-- Clinical Checks Due -->
+        <div class="checks-due-section" role="region" aria-labelledby="checks-heading">
+          <h2 id="checks-heading" class="journal-section-title">Assessments Due</h2>
+          <div class="check-due-list">
+            <button class="check-due-item check-due-urgent" id="start-phq9-btn" aria-label="Start PHQ-9 assessment â€” due today">
+              <div class="check-due-icon" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+              </div>
+              <div class="check-due-text">
+                <span class="check-due-name">PHQ-9</span>
+                <span class="check-due-timing">Due today</span>
+              </div>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
+            </button>
+            <button class="check-due-item" id="start-dlqi-btn" aria-label="Start DLQI assessment â€” due in 4 days">
+              <div class="check-due-icon check-due-icon-muted" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg>
+              </div>
+              <div class="check-due-text">
+                <span class="check-due-name">DLQI</span>
+                <span class="check-due-timing">In 4 days</span>
+              </div>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </aside>
+
+    <!-- Main: Journal Editor -->
+    <main class="journal-main" role="main" id="main-content">
+
+      <!-- Editor Header -->
+      <div class="journal-editor-header">
+        <div class="journal-date-display" id="journalDateDisplay" aria-label="Today's date"></div>
+        <div class="journal-prompts" id="journalPrompt" aria-label="Writing prompt">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--color-primary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z'/></svg>
+          <span id="promptText">What's been on your mind today?</span>
+        </div>
+      </div>
+
+      <!-- The Journal Textarea -->
+      <div class="journal-editor-wrap" role="region" aria-label="Journal writing area">
+        <div class="journal-bg-orbs" aria-hidden="true">
+          <div class="j-orb j-orb-1"></div>
+          <div class="j-orb j-orb-2"></div>
+        </div>
+
+        <div class="journal-paper card">
+          <div class="journal-title-row">
+            <input
+              type="text"
+              class="journal-title-input"
+              id="journalTitle"
+              placeholder="Give today's entry a title..."
+              aria-label="Journal entry title"
+              value="Day 21 â€” Staying hopeful"
+            />
+          </div>
+
+          <textarea
+            class="journal-textarea"
+            id="journalBody"
+            placeholder="Write freely here. Your thoughts are safe, private, and only yours. Our NLP gently reads for emotional patterns to help you track your wellbeing â€” it never judges, never alarms, just listens.
+
+Some ideas to start:
+â€¢ How did your skin look today?
+â€¢ What made you smile or feel heavy?
+â€¢ Are you proud of anything this week?"
+            aria-label="Journal entry body"
+            spellcheck="true"
+          >Felt really positive today. The new treatment seems to be working on my chest region and I noticed the patch is lighter than last week. Looking at the progress chart on VitaCare really helps put things in perspective â€” I can see the gradual improvement even when day-to-day it's hard to notice.
+
+Had a good conversation with my sister about my journey. She was really supportive and reminded me that healing isn't always linear. I think that's important to hold onto.
+
+Still a bit self-conscious at the gym but less so than before. I'm learning to see my skin as part of my story, not something to hide.</textarea>
+
+          <!-- Sentiment indicator (non-intrusive) -->
+          <div class="journal-sentiment-strip" id="sentimentStrip" role="status" aria-live="polite" aria-label="Background sentiment analysis">
+            <div class="sentiment-indicator">
+              <div class="sentiment-dot" id="sentimentDot" aria-hidden="true"></div>
+              <span class="sentiment-text" id="sentimentText">Analysing as you write...</span>
+            </div>
+            <span class="sentiment-privacy-note">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              Gemini AI Â· Private
+            </span>
+          </div>
+
+          <!-- Word count & toolbar -->
+          <div class="journal-toolbar" role="toolbar" aria-label="Journal toolbar">
+            <div class="toolbar-left">
+              <span class="word-count" id="wordCount" aria-live="polite" aria-atomic="true">102 words</span>
+              <span class="journal-time" id="journalTime"></span>
+            </div>
+            <div class="toolbar-right">
+              <button class="toolbar-btn" id="promptRefreshBtn" aria-label="Get a new writing prompt" title="Refresh prompt">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+              </button>
+              <button class="toolbar-btn" id="saveEntryBtn" aria-label="Save journal entry">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+              </button>
+              <button class="btn btn-primary btn-sm" id="submitEntryBtn">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+                Save Entry
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- âœ¨ AI Empathy Response Panel (shown after Save Entry) -->
+      <div id="aiResponsePanel" style="display:none;" role="region" aria-label="AI wellness response" aria-live="polite">
+        <div class="card" style="padding:1.5rem 1.75rem;border:1px solid rgba(108,99,255,0.25);background:linear-gradient(135deg,rgba(108,99,255,0.05),rgba(78,205,196,0.05));">
+          <!-- Loading -->
+          <div id="aiResponseLoading" style="display:flex;align-items:center;gap:14px;">
+            <div style="width:40px;height:40px;border-radius:50%;background:var(--gradient-primary);display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="animation:spin 1.2s linear infinite"><path d="M12 2a10 10 0 0 1 10 10"/></svg>
+            </div>
+            <div>
+              <p style="font-weight:700;color:var(--text-primary);font-size:var(--font-size-sm);margin-bottom:2px;">VitaCare AI is reading your entry...</p>
+              <p style="font-size:var(--font-size-xs);color:var(--text-muted);">Analysing mood, themes &amp; crafting a personal response</p>
+            </div>
+          </div>
+          <!-- Result -->
+          <div id="aiResponseContent" style="display:none;">
+            <div style="display:flex;align-items:flex-start;gap:14px;margin-bottom:1.25rem;">
+              <div style="width:40px;height:40px;border-radius:50%;background:var(--gradient-primary);display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:0 0 16px rgba(108,99,255,0.35);">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 2A2.5 2.5 0 0 1 12 4.5v15a2.5 2.5 0 0 1-4.96-.46 2.5 2.5 0 0 1-2.96-3.08 3 3 0 0 1-.34-5.58 2.5 2.5 0 0 1 1.32-4.89A2.5 2.5 0 0 1 9.5 2Z"/><path d="M14.5 2A2.5 2.5 0 0 0 12 4.5v15a2.5 2.5 0 0 0 4.96-.46 2.5 2.5 0 0 0 2.96-3.08 3 3 0 0 0 .34-5.58 2.5 2.5 0 0 0-1.32-4.89A2.5 2.5 0 0 0 14.5 2Z"/></svg>
+              </div>
+              <div style="flex:1;min-width:0;">
+                <p style="font-size:var(--font-size-xs);font-weight:700;color:var(--color-primary);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:6px;">VitaCare AI â€” Your Wellness Companion</p>
+                <p id="aiEmpathyText" style="font-size:var(--font-size-base);color:var(--text-primary);line-height:1.75;font-style:italic;"></p>
+              </div>
+            </div>
+            <!-- Scores -->
+            <div style="display:flex;gap:0.875rem;flex-wrap:wrap;margin-bottom:1.25rem;">
+              <div style="flex:1;min-width:110px;background:var(--surface-elevated);border-radius:var(--radius-xl);padding:0.875rem 1rem;border:1px solid var(--border-color);">
+                <p style="font-size:10px;color:var(--text-muted);font-weight:700;letter-spacing:0.06em;text-transform:uppercase;margin-bottom:4px;">Wellbeing</p>
+                <p id="aiWellbeingScore" style="font-size:1.5rem;font-weight:800;font-family:var(--font-display);color:var(--color-primary);">â€”</p>
+              </div>
+              <div style="flex:1;min-width:110px;background:var(--surface-elevated);border-radius:var(--radius-xl);padding:0.875rem 1rem;border:1px solid var(--border-color);">
+                <p style="font-size:10px;color:var(--text-muted);font-weight:700;letter-spacing:0.06em;text-transform:uppercase;margin-bottom:4px;">Sentiment</p>
+                <p id="aiSentimentBadge" style="font-size:1rem;font-weight:700;font-family:var(--font-display);color:var(--color-success);">â€”</p>
+              </div>
+              <div style="flex:1;min-width:110px;background:var(--surface-elevated);border-radius:var(--radius-xl);padding:0.875rem 1rem;border:1px solid var(--border-color);">
+                <p style="font-size:10px;color:var(--text-muted);font-weight:700;letter-spacing:0.06em;text-transform:uppercase;margin-bottom:4px;">Emotions</p>
+                <p id="aiEmotions" style="font-size:var(--font-size-sm);font-weight:600;color:var(--text-secondary);">â€”</p>
+              </div>
+            </div>
+            <!-- Follow-up -->
+            <div style="border-top:1px solid var(--border-color);padding-top:1rem;display:flex;align-items:flex-start;gap:10px;">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--color-primary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0;margin-top:3px;"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+              <p id="aiFollowUpPrompt" style="font-size:var(--font-size-sm);color:var(--text-secondary);font-style:italic;line-height:1.65;"></p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PHQ-9 Questionnaire (collapsible) -->
+      <div class="questionnaire-panel card" id="phq9Panel" role="region" aria-labelledby="phq9-heading">
+        <div class="questionnaire-header" id="phq9Toggle" role="button" tabindex="0" aria-expanded="true" aria-controls="phq9Body">
+          <div class="questionnaire-title-row">
+            <div>
+              <div class="badge badge-danger mb-2">Due Today</div>
+              <h2 id="phq9-heading" class="heading-3">PHQ-9 Depression Screening</h2>
+              <p class="questionnaire-subtitle">Takes 2â€“3 minutes. Helps us understand your emotional patterns over time.</p>
+            </div>
+            <svg class="accordion-arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+          </div>
+        </div>
+
+        <div class="questionnaire-body" id="phq9Body">
+          <p class="questionnaire-note">Over the <strong>last 2 weeks</strong>, how often have you been bothered by any of the following problems?</p>
+
+          <div class="phq-scale-header" aria-hidden="true">
+            <span></span>
+            <div class="scale-labels">
+              <span>Not at all</span>
+              <span>Several days</span>
+              <span>More than half</span>
+              <span>Nearly daily</span>
+            </div>
+          </div>
+
+          <div class="phq-questions" role="list">
+            <div class="phq-question" role="listitem">
+              <label class="phq-label">1. Little interest or pleasure in doing things</label>
+              <div class="phq-options" role="radiogroup" aria-label="Little interest or pleasure">
+                <label class="phq-option"><input type="radio" name="phq1" value="0"/><span class="phq-radio" aria-hidden="true"></span><span class="sr-only">Not at all</span></label>
+                <label class="phq-option"><input type="radio" name="phq1" value="1"/><span class="phq-radio" aria-hidden="true"></span><span class="sr-only">Several days</span></label>
+                <label class="phq-option"><input type="radio" name="phq1" value="2"/><span class="phq-radio" aria-hidden="true"></span><span class="sr-only">More than half the days</span></label>
+                <label class="phq-option"><input type="radio" name="phq1" value="3"/><span class="phq-radio" aria-hidden="true"></span><span class="sr-only">Nearly every day</span></label>
+              </div>
+            </div>
+            <div class="phq-question" role="listitem">
+              <label class="phq-label">2. Feeling down, depressed, or hopeless</label>
+              <div class="phq-options" role="radiogroup" aria-label="Feeling down, depressed, or hopeless">
+                <label class="phq-option"><input type="radio" name="phq2" value="0"/><span class="phq-radio" aria-hidden="true"></span><span class="sr-only">Not at all</span></label>
+                <label class="phq-option"><input type="radio" name="phq2" value="1"/><span class="phq-radio" aria-hidden="true"></span><span class="sr-only">Several days</span></label>
+                <label class="phq-option"><input type="radio" name="phq2" value="2"/><span class="phq-radio" aria-hidden="true"></span><span class="sr-only">More than half the days</span></label>
+                <label class="phq-option"><input type="radio" name="phq2" value="3"/><span class="phq-radio" aria-hidden="true"></span><span class="sr-only">Nearly every day</span></label>
+              </div>
+            </div>
+            <div class="phq-question" role="listitem">
+              <label class="phq-label">3. Trouble falling or staying asleep, or sleeping too much</label>
+              <div class="phq-options" role="radiogroup" aria-label="Trouble with sleep">
+                <label class="phq-option"><input type="radio" name="phq3" value="0"/><span class="phq-radio" aria-hidden="true"></span><span class="sr-only">Not at all</span></label>
+                <label class="phq-option"><input type="radio" name="phq3" value="1"/><span class="phq-radio" aria-hidden="true"></span><span class="sr-only">Several days</span></label>
+                <label class="phq-option"><input type="radio" name="phq3" value="2"/><span class="phq-radio" aria-hidden="true"></span><span class="sr-only">More than half the days</span></label>
+                <label class="phq-option"><input type="radio" name="phq3" value="3"/><span class="phq-radio" aria-hidden="true"></span><span class="sr-only">Nearly every day</span></label>
+              </div>
+            </div>
+            <div class="phq-question" role="listitem">
+              <label class="phq-label">4. Feeling tired or having little energy</label>
+              <div class="phq-options" role="radiogroup" aria-label="Feeling tired">
+                <label class="phq-option"><input type="radio" name="phq4" value="0"/><span class="phq-radio" aria-hidden="true"></span><span class="sr-only">Not at all</span></label>
+                <label class="phq-option"><input type="radio" name="phq4" value="1"/><span class="phq-radio" aria-hidden="true"></span><span class="sr-only">Several days</span></label>
+                <label class="phq-option"><input type="radio" name="phq4" value="2"/><span class="phq-radio" aria-hidden="true"></span><span class="sr-only">More than half the days</span></label>
+                <label class="phq-option"><input type="radio" name="phq4" value="3"/><span class="phq-radio" aria-hidden="true"></span><span class="sr-only">Nearly every day</span></label>
+              </div>
+            </div>
+            <div class="phq-question" role="listitem">
+              <label class="phq-label">5. Poor appetite or overeating</label>
+              <div class="phq-options" role="radiogroup" aria-label="Appetite changes">
+                <label class="phq-option"><input type="radio" name="phq5" value="0"/><span class="phq-radio" aria-hidden="true"></span><span class="sr-only">Not at all</span></label>
+                <label class="phq-option"><input type="radio" name="phq5" value="1" checked/><span class="phq-radio phq-radio-checked" aria-hidden="true"></span><span class="sr-only">Several days</span></label>
+                <label class="phq-option"><input type="radio" name="phq5" value="2"/><span class="phq-radio" aria-hidden="true"></span><span class="sr-only">More than half the days</span></label>
+                <label class="phq-option"><input type="radio" name="phq5" value="3"/><span class="phq-radio" aria-hidden="true"></span><span class="sr-only">Nearly every day</span></label>
+              </div>
+            </div>
+            <div class="phq-question" role="listitem">
+              <label class="phq-label">6. Feeling bad about yourself, or that you are a failure</label>
+              <div class="phq-options" role="radiogroup" aria-label="Feelings about self">
+                <label class="phq-option"><input type="radio" name="phq6" value="0" checked/><span class="phq-radio phq-radio-checked" aria-hidden="true"></span><span class="sr-only">Not at all</span></label>
+                <label class="phq-option"><input type="radio" name="phq6" value="1"/><span class="phq-radio" aria-hidden="true"></span><span class="sr-only">Several days</span></label>
+                <label class="phq-option"><input type="radio" name="phq6" value="2"/><span class="phq-radio" aria-hidden="true"></span><span class="sr-only">More than half the days</span></label>
+                <label class="phq-option"><input type="radio" name="phq6" value="3"/><span class="phq-radio" aria-hidden="true"></span><span class="sr-only">Nearly every day</span></label>
+              </div>
+            </div>
+            <div class="phq-question" role="listitem">
+              <label class="phq-label">7. Trouble concentrating on things</label>
+              <div class="phq-options" role="radiogroup" aria-label="Trouble concentrating">
+                <label class="phq-option"><input type="radio" name="phq7" value="0"/><span class="phq-radio" aria-hidden="true"></span><span class="sr-only">Not at all</span></label>
+                <label class="phq-option"><input type="radio" name="phq7" value="1" checked/><span class="phq-radio phq-radio-checked" aria-hidden="true"></span><span class="sr-only">Several days</span></label>
+                <label class="phq-option"><input type="radio" name="phq7" value="2"/><span class="phq-radio" aria-hidden="true"></span><span class="sr-only">More than half the days</span></label>
+                <label class="phq-option"><input type="radio" name="phq7" value="3"/><span class="phq-radio" aria-hidden="true"></span><span class="sr-only">Nearly every day</span></label>
+              </div>
+            </div>
+            <div class="phq-question" role="listitem">
+              <label class="phq-label">8. Moving or speaking so slowly that others could have noticed</label>
+              <div class="phq-options" role="radiogroup" aria-label="Psychomotor changes">
+                <label class="phq-option"><input type="radio" name="phq8" value="0" checked/><span class="phq-radio phq-radio-checked" aria-hidden="true"></span><span class="sr-only">Not at all</span></label>
+                <label class="phq-option"><input type="radio" name="phq8" value="1"/><span class="phq-radio" aria-hidden="true"></span><span class="sr-only">Several days</span></label>
+                <label class="phq-option"><input type="radio" name="phq8" value="2"/><span class="phq-radio" aria-hidden="true"></span><span class="sr-only">More than half the days</span></label>
+                <label class="phq-option"><input type="radio" name="phq8" value="3"/><span class="phq-radio" aria-hidden="true"></span><span class="sr-only">Nearly every day</span></label>
+              </div>
+            </div>
+            <div class="phq-question" role="listitem">
+              <label class="phq-label">9. Thoughts that you would be better off dead</label>
+              <div class="phq-options" role="radiogroup" aria-label="Suicidal ideation">
+                <label class="phq-option"><input type="radio" name="phq9" value="0" checked/><span class="phq-radio phq-radio-checked" aria-hidden="true"></span><span class="sr-only">Not at all</span></label>
+                <label class="phq-option"><input type="radio" name="phq9" value="1"/><span class="phq-radio" aria-hidden="true"></span><span class="sr-only">Several days</span></label>
+                <label class="phq-option"><input type="radio" name="phq9" value="2"/><span class="phq-radio" aria-hidden="true"></span><span class="sr-only">More than half the days</span></label>
+                <label class="phq-option"><input type="radio" name="phq9" value="3"/><span class="phq-radio" aria-hidden="true"></span><span class="sr-only">Nearly every day</span></label>
+              </div>
+            </div>
+          </div>
+
+          <!-- If Q9 answered > 0, show support note -->
+          <div class="phq9-support-note" id="phq9SupportNote" style="display:none" role="alert">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--color-primary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+            <div>
+              <p class="phq9-note-title">You're not alone ðŸ’™</p>
+              <p>If you're having difficult thoughts, please reach out. In the UK: <a href="https://www.samaritans.org" target="_blank" rel="noopener">Samaritans 116 123</a>. In the US: <a href="https://988lifeline.org" target="_blank" rel="noopener">988 Suicide & Crisis Lifeline</a>.</p>
+            </div>
+          </div>
+
+          <div class="questionnaire-footer">
+            <div class="phq-score-display" id="phqScoreDisplay" aria-live="polite">
+              <span class="phq-score-label">Current Score:</span>
+              <span class="phq-score-val" id="phqScoreVal">3 / 27</span>
+              <span class="badge badge-success" id="phqScoreBadge">Minimal</span>
+            </div>
+            <button class="btn btn-primary" id="submitPhq9Btn">
+              Submit PHQ-9
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- Right: Past Entries -->
+    <aside class="journal-history" aria-labelledby="past-entries-heading">
+      <h2 id="past-entries-heading" class="journal-section-title">Past Entries</h2>
+      <div class="past-entry-list" role="list">
+        <article class="past-entry past-entry-active" role="listitem" id="past-apr16">
+          <div class="past-entry-meta">
+            <span class="past-date">Today</span>
+            <span class="badge badge-success past-mood">ðŸ˜Š Good</span>
+          </div>
+          <p class="past-title">Day 21 â€” Staying hopeful</p>
+          <p class="past-preview">Felt really positive today. The new treatment seems to be working...</p>
+        </article>
+        <article class="past-entry" role="listitem" id="past-apr15">
+          <div class="past-entry-meta">
+            <span class="past-date">Yesterday</span>
+            <span class="badge badge-warning past-mood">ðŸ˜Œ Mixed</span>
+          </div>
+          <p class="past-title">Day 20 â€” Hard day but okay</p>
+          <p class="past-preview">Hard day at work â€” a colleague commented on my hands...</p>
+        </article>
+        <article class="past-entry" role="listitem" id="past-apr14">
+          <div class="past-entry-meta">
+            <span class="past-date">Apr 14</span>
+            <span class="badge badge-primary past-mood">âœ¨ Hopeful</span>
+          </div>
+          <p class="past-title">Appointment coming up</p>
+          <p class="past-preview">Scheduled an appointment with my dermatologist...</p>
+        </article>
+        <article class="past-entry" role="listitem" id="past-apr13">
+          <div class="past-entry-meta">
+            <span class="past-date">Apr 13</span>
+            <span class="badge badge-success past-mood">ðŸ˜Š Good</span>
+          </div>
+          <p class="past-title">Progress is real</p>
+          <p class="past-preview">Looked at the chart today and really noticed the downward trend...</p>
+        </article>
+        <article class="past-entry" role="listitem" id="past-apr12">
+          <div class="past-entry-meta">
+            <span class="past-date">Apr 12</span>
+            <span class="badge badge-danger past-mood">ðŸ˜” Low</span>
+          </div>
+          <p class="past-title">Tough Sunday</p>
+          <p class="past-preview">Felt really self-conscious today getting ready for a family event...</p>
+        </article>
+      </div>
+    </aside>
+  </div>
+
+    <!-- Supabase SDK -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+  <script src="js/supabase-config.js"></script>
+  <script src="js/supabase-client.js"></script>
+  <script src="js/db.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/journal.js"></script>
+  <script>if(window.Auth) Auth.requireAuth();</script>
+</body>
+</html>

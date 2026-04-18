@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy & Security Center — VitaCare AI</title>
+  <meta name="description" content="Learn how VitaCare AI protects your health data with federated learning, on-device processing, and full HIPAA/GDPR compliance." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/privacy.css">
+  <script src="js/theme.js"></script>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav class="nav" role="navigation" aria-label="Main navigation">
+    <div class="nav-container">
+      <a href="index.html" class="nav-brand" aria-label="VitaCare AI home">
+        <div class="nav-logo" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M12 2C6.48 2 2 6.48 2 12C2 17.52 6.48 22 12 22C17.52 22 22 17.52 22 12C22 6.48 17.52 2 12 2Z" fill="white" fill-opacity="0.3"/><path d="M8 12C8 9.79 9.79 8 12 8C14.21 8 16 9.79 16 12C16 14.21 14.21 16 12 16" stroke="white" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="12" r="2" fill="white"/></svg>
+        </div>
+        <span class="nav-brand-name">VitaCare AI</span>
+      </a>
+      <div class="nav-links" role="list">
+        <a href="index.html" class="nav-link" role="listitem">Home</a>
+        <a href="dashboard.html" class="nav-link" role="listitem">Dashboard</a>
+        <a href="scanner.html" class="nav-link" role="listitem">Scanner</a>
+        <a href="journal.html" class="nav-link" role="listitem">Journal</a>
+        <a href="privacy.html" class="nav-link active" role="listitem">Privacy</a>
+      </div>
+      <div class="nav-actions">
+        <button class="theme-toggle" id="themeTogglePrivacy" aria-label="Toggle theme">
+          <span class="theme-icon"></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ── Hero ──────────────────────────────────────────── -->
+  <section class="privacy-hero page-top" aria-labelledby="privacy-hero-heading">
+    <div class="privacy-hero-bg" aria-hidden="true">
+      <div class="privacy-orb privacy-orb-1"></div>
+      <div class="privacy-orb privacy-orb-2"></div>
+    </div>
+    <div class="container privacy-hero-container">
+      <div class="privacy-hero-content animate-fadeInUp">
+        <div class="label-tag mb-5">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          Privacy & Security Center
+        </div>
+        <h1 id="privacy-hero-heading" class="heading-1 mb-4">
+          Your data is yours.<br>
+          <span class="text-gradient">We designed it that way.</span>
+        </h1>
+        <p class="privacy-hero-sub">
+          VitaCare AI was built from the ground up to prove that world-class AI health intelligence 
+          and absolute privacy are not just compatible — they're inseparable. Here's exactly how we protect you.
+        </p>
+        <div class="compliance-badges" role="list" aria-label="Compliance certifications">
+          <div class="compliance-badge" role="listitem" id="badge-hipaa">
+            <div class="compliance-badge-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            </div>
+            <div>
+              <p class="compliance-badge-title">HIPAA Compliant</p>
+              <p class="compliance-badge-sub">US Healthcare Privacy</p>
+            </div>
+          </div>
+          <div class="compliance-badge" role="listitem" id="badge-gdpr">
+            <div class="compliance-badge-icon compliance-badge-icon-accent" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            </div>
+            <div>
+              <p class="compliance-badge-title">GDPR Compliant</p>
+              <p class="compliance-badge-sub">EU Data Protection</p>
+            </div>
+          </div>
+          <div class="compliance-badge" role="listitem" id="badge-federated">
+            <div class="compliance-badge-icon compliance-badge-icon-warm" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="8" rx="2" ry="2"/><rect x="2" y="14" width="20" height="8" rx="2" ry="2"/><line x1="6" y1="6" x2="6.01" y2="6"/><line x1="6" y1="18" x2="6.01" y2="18"/></svg>
+            </div>
+            <div>
+              <p class="compliance-badge-title">Federated Learning</p>
+              <p class="compliance-badge-sub">Zero Raw Data Transfer</p>
+            </div>
+          </div>
+          <div class="compliance-badge" role="listitem" id="badge-e2e">
+            <div class="compliance-badge-icon compliance-badge-icon-success" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2" ry="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/><circle cx="12" cy="16" r="1"/></svg>
+            </div>
+            <div>
+              <p class="compliance-badge-title">E2E Encrypted</p>
+              <p class="compliance-badge-sub">AES-256 + TLS 1.3</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Federated Learning Diagram ───────────────────── -->
+  <section class="section federated-section" id="federated" aria-labelledby="federated-heading">
+    <div class="container">
+      <div class="section-header text-center">
+        <div class="label-tag mb-4">How It Works</div>
+        <h2 id="federated-heading" class="heading-2 mb-4">
+          Federated Learning:<br><span class="text-gradient">Intelligence without exposure</span>
+        </h2>
+        <p class="section-subtitle">
+          Traditional AI needs your data to train. We invented a different way — the AI learns 
+          from patterns on <em>your</em> device, and only shares anonymized mathematical improvements.
+          Your photos never leave your phone.
+        </p>
+      </div>
+
+      <!-- Interactive Diagram -->
+      <div class="federated-diagram-wrap" role="img" aria-label="Federated learning architecture diagram">
+        <div class="fed-diagram">
+
+          <!-- Devices -->
+          <div class="fed-devices" aria-hidden="true">
+            <div class="fed-device" id="fed-device-1" aria-label="Patient device 1">
+              <div class="fed-phone">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--color-primary)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+              </div>
+              <div class="fed-device-label">Your Device</div>
+              <div class="fed-device-badge fed-badge-local">On-device AI</div>
+            </div>
+            <div class="fed-device" id="fed-device-2" aria-label="Patient device 2">
+              <div class="fed-phone">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--color-primary)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+              </div>
+              <div class="fed-device-label">Another Patient</div>
+              <div class="fed-device-badge fed-badge-local">On-device AI</div>
+            </div>
+            <div class="fed-device" id="fed-device-3" aria-label="Patient device 3">
+              <div class="fed-phone">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--color-primary)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+              </div>
+              <div class="fed-device-label">Another Patient</div>
+              <div class="fed-device-badge fed-badge-local">On-device AI</div>
+            </div>
+          </div>
+
+          <!-- Flow Lines (animated SVG) -->
+          <div class="fed-flow" aria-hidden="true">
+            <svg class="fed-flow-svg" viewBox="0 0 600 180" preserveAspectRatio="xMidYMid meet">
+              <defs>
+                <marker id="arrowPrimary" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto">
+                  <path d="M0,0 L0,8 L8,4 Z" fill="#6C63FF" opacity="0.7"/>
+                </marker>
+                <marker id="arrowAccent" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto">
+                  <path d="M0,0 L0,8 L8,4 Z" fill="#4ECDC4" opacity="0.7"/>
+                </marker>
+              </defs>
+              <!-- Device to server: anonymized model updates only -->
+              <path class="fed-path" d="M100,40 Q300,20 500,90" stroke="#6C63FF" stroke-opacity="0.5" stroke-width="2" fill="none" stroke-dasharray="8 5" marker-end="url(#arrowPrimary)"/>
+              <path class="fed-path" d="M100,90 Q300,90 500,90" stroke="#6C63FF" stroke-opacity="0.5" stroke-width="2" fill="none" stroke-dasharray="8 5" marker-end="url(#arrowPrimary)"/>
+              <path class="fed-path" d="M100,140 Q300,160 500,90" stroke="#6C63FF" stroke-opacity="0.5" stroke-width="2" fill="none" stroke-dasharray="8 5" marker-end="url(#arrowPrimary)"/>
+              <!-- Server to devices: improved global model -->
+              <path class="fed-path fed-return" d="M500,90 Q300,20 100,40" stroke="#4ECDC4" stroke-opacity="0.4" stroke-width="2" fill="none" stroke-dasharray="8 5" marker-end="url(#arrowAccent)"/>
+              <path class="fed-path fed-return" d="M500,90 Q300,90 100,90" stroke="#4ECDC4" stroke-opacity="0.4" stroke-width="2" fill="none" stroke-dasharray="8 5" marker-end="url(#arrowAccent)"/>
+              <path class="fed-path fed-return" d="M500,90 Q300,160 100,140" stroke="#4ECDC4" stroke-opacity="0.4" stroke-width="2" fill="none" stroke-dasharray="8 5" marker-end="url(#arrowAccent)"/>
+              <!-- Labels -->
+              <text x="210" y="36" font-family="Inter, sans-serif" font-size="9" fill="#6C63FF" opacity="0.8" text-anchor="middle">Anonymized model updates only</text>
+              <text x="380" y="146" font-family="Inter, sans-serif" font-size="9" fill="#4ECDC4" opacity="0.7" text-anchor="middle">Improved AI model returned</text>
+            </svg>
+          </div>
+
+          <!-- Central Server -->
+          <div class="fed-server" id="fed-server" aria-hidden="true">
+            <div class="fed-server-icon animate-pulse-glow">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="8" rx="2" ry="2"/><rect x="2" y="14" width="20" height="8" rx="2" ry="2"/><line x1="6" y1="6" x2="6.01" y2="6"/><line x1="6" y1="18" x2="6.01" y2="18"/></svg>
+            </div>
+            <div class="fed-server-label">Secure Aggregation Server</div>
+            <div class="fed-server-badge">Never sees your images</div>
+          </div>
+
+          <!-- Lock Icon - no raw data -->
+          <div class="fed-lock-callout" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--color-danger)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2" ry="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/><circle cx="12" cy="16" r="1"/></svg>
+            <span>Raw photos: NEVER transmitted</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step-by-step explanation -->
+      <div class="federated-steps" role="list" aria-label="Federated learning steps">
+        <div class="fed-step" role="listitem" id="fed-step-1">
+          <div class="fed-step-num" aria-hidden="true">1</div>
+          <h3 class="fed-step-title">You take a photo</h3>
+          <p class="fed-step-desc">Your skin image is captured on your device. It is immediately processed by the YOLO-UNet++ model running locally — it never leaves your phone.</p>
+        </div>
+        <div class="fed-step-arrow" aria-hidden="true">→</div>
+        <div class="fed-step" role="listitem" id="fed-step-2">
+          <div class="fed-step-num" aria-hidden="true">2</div>
+          <h3 class="fed-step-title">Local learning</h3>
+          <p class="fed-step-desc">The AI model trains on your data locally, updating its internal weights based on your specific patterns. Only the mathematical model updates are stored.</p>
+        </div>
+        <div class="fed-step-arrow" aria-hidden="true">→</div>
+        <div class="fed-step" role="listitem" id="fed-step-3">
+          <div class="fed-step-num" aria-hidden="true">3</div>
+          <h3 class="fed-step-title">Anonymized updates sent</h3>
+          <p class="fed-step-desc">Only encrypted, anonymized model parameter differences (not any images or personal data) are sent to our secure aggregation server.</p>
+        </div>
+        <div class="fed-step-arrow" aria-hidden="true">→</div>
+        <div class="fed-step" role="listitem" id="fed-step-4">
+          <div class="fed-step-num" aria-hidden="true">4</div>
+          <h3 class="fed-step-title">Everyone benefits</h3>
+          <p class="fed-step-desc">The aggregated improvements — which encode no individual's data — are distributed back to all devices, making the AI smarter for everyone, privately.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Data Control Dashboard ────────────────────────── -->
+  <section class="section data-control-section" id="data-controls" aria-labelledby="data-controls-heading">
+    <div class="container">
+      <div class="section-header text-center">
+        <div class="label-tag mb-4">Your Data, Your Rules</div>
+        <h2 id="data-controls-heading" class="heading-2 mb-4">
+          You are in <span class="text-gradient">full control</span>
+        </h2>
+        <p class="section-subtitle">Every data type can be managed independently. Toggle what you share, export your records, or delete everything at any time.</p>
+      </div>
+
+      <div class="data-control-grid">
+        <!-- Skin Images -->
+        <div class="data-control-card" id="ctrl-skin-images">
+          <div class="data-ctrl-header">
+            <div class="data-ctrl-icon data-ctrl-icon-primary" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+            </div>
+            <div>
+              <h3 class="data-ctrl-title">Skin Images</h3>
+              <p class="data-ctrl-desc">Stored only on your device. Never uploaded.</p>
+            </div>
+            <div class="data-ctrl-toggle-wrap">
+              <div class="data-location-tag">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/></svg>
+                On-device only
+              </div>
+            </div>
+          </div>
+          <div class="data-ctrl-controls">
+            <button class="btn btn-ghost btn-sm" id="export-images-btn" aria-label="Export skin images">Export</button>
+            <button class="btn btn-ghost btn-sm data-delete-btn" id="delete-images-btn" aria-label="Delete skin images">Delete All</button>
+          </div>
+        </div>
+
+        <!-- Journal Entries -->
+        <div class="data-control-card" id="ctrl-journal">
+          <div class="data-ctrl-header">
+            <div class="data-ctrl-icon data-ctrl-icon-accent" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+            </div>
+            <div>
+              <h3 class="data-ctrl-title">Journal Entries</h3>
+              <p class="data-ctrl-desc">Raw text stored encrypted on your device.</p>
+            </div>
+            <div class="data-ctrl-toggle-wrap">
+              <div class="data-location-tag data-location-tag-accent">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/></svg>
+                On-device only
+              </div>
+            </div>
+          </div>
+          <div class="data-ctrl-controls">
+            <button class="btn btn-ghost btn-sm" id="export-journal-btn" aria-label="Export journal entries">Export PDF</button>
+            <button class="btn btn-ghost btn-sm data-delete-btn" id="delete-journal-btn" aria-label="Delete journal entries">Delete All</button>
+          </div>
+        </div>
+
+        <!-- NLP Sentiment -->
+        <div class="data-control-card" id="ctrl-nlp">
+          <div class="data-ctrl-header">
+            <div class="data-ctrl-icon data-ctrl-icon-warm" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            </div>
+            <div>
+              <h3 class="data-ctrl-title">NLP Sentiment Analysis</h3>
+              <p class="data-ctrl-desc">Derived scores only. Raw text never analyzed in cloud.</p>
+            </div>
+            <div class="data-ctrl-toggle-wrap">
+              <label class="toggle-switch" for="nlp-toggle" aria-label="Toggle NLP analysis">
+                <input type="checkbox" id="nlp-toggle" checked role="switch" aria-checked="true"/>
+                <span class="toggle-track" aria-hidden="true"></span>
+              </label>
+            </div>
+          </div>
+          <div class="data-ctrl-controls">
+            <span class="data-ctrl-note">Wellness scores shared with your care team if you enable clinician access.</span>
+          </div>
+        </div>
+
+        <!-- Federated Model Updates -->
+        <div class="data-control-card" id="ctrl-federated">
+          <div class="data-ctrl-header">
+            <div class="data-ctrl-icon data-ctrl-icon-success" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="8" rx="2" ry="2"/><rect x="2" y="14" width="20" height="8" rx="2" ry="2"/><line x1="6" y1="6" x2="6.01" y2="6"/><line x1="6" y1="18" x2="6.01" y2="18"/></svg>
+            </div>
+            <div>
+              <h3 class="data-ctrl-title">Federated Model Updates</h3>
+              <p class="data-ctrl-desc">Anonymized parameter diffs only. Helps improve AI for all patients.</p>
+            </div>
+            <div class="data-ctrl-toggle-wrap">
+              <label class="toggle-switch" for="federated-toggle" aria-label="Toggle federated learning participation">
+                <input type="checkbox" id="federated-toggle" checked role="switch" aria-checked="true"/>
+                <span class="toggle-track" aria-hidden="true"></span>
+              </label>
+            </div>
+          </div>
+          <div class="data-ctrl-controls">
+            <span class="data-ctrl-note">Contributes to improved accuracy for all Fitzpatrick skin types, especially types IV–VI.</span>
+          </div>
+        </div>
+
+        <!-- Clinician Access -->
+        <div class="data-control-card" id="ctrl-clinician">
+          <div class="data-ctrl-header">
+            <div class="data-ctrl-icon data-ctrl-icon-rose" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            </div>
+            <div>
+              <h3 class="data-ctrl-title">Clinician Access</h3>
+              <p class="data-ctrl-desc">Share VASI trends and wellbeing scores with your dermatologist.</p>
+            </div>
+            <div class="data-ctrl-toggle-wrap">
+              <label class="toggle-switch" for="clinician-toggle" aria-label="Toggle clinician data access">
+                <input type="checkbox" id="clinician-toggle" checked role="switch" aria-checked="true"/>
+                <span class="toggle-track" aria-hidden="true"></span>
+              </label>
+            </div>
+          </div>
+          <div class="data-ctrl-controls">
+            <span class="data-ctrl-note">Shared with: <strong>Dr. Chioma A.</strong> · <a href="#" class="text-link">Manage clinicians</a></span>
+          </div>
+        </div>
+
+        <!-- Account & Data Deletion -->
+        <div class="data-control-card data-control-card-danger" id="ctrl-delete-account">
+          <div class="data-ctrl-header">
+            <div class="data-ctrl-icon data-ctrl-icon-danger" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>
+            </div>
+            <div>
+              <h3 class="data-ctrl-title">Delete My Account</h3>
+              <p class="data-ctrl-desc">Permanently erase all data. This cannot be undone.</p>
+            </div>
+          </div>
+          <div class="data-ctrl-controls">
+            <button class="btn btn-ghost btn-sm data-delete-btn" id="delete-account-btn" aria-label="Export all my data first">Export First</button>
+            <button class="btn btn-ghost btn-sm data-delete-btn data-delete-btn-danger" id="delete-account-final-btn" aria-label="Delete my account and all data">Delete Account</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Master delete -->
+      <div class="master-data-note" role="note">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--color-success)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+        <p>We provide full data portability. Your complete health record can be exported as a FHIR-compliant bundle at any time.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── FAQ Section ───────────────────────────────────── -->
+  <section class="section faq-section" id="faq" aria-labelledby="faq-heading">
+    <div class="container-narrow">
+      <div class="section-header text-center">
+        <div class="label-tag mb-4">Common Questions</div>
+        <h2 id="faq-heading" class="heading-2 mb-4">Plain-language answers</h2>
+      </div>
+
+      <div class="faq-list" role="list">
+        <details class="faq-item" role="listitem" id="faq-1">
+          <summary class="faq-question">Can VitaCare AI see my skin photos?</summary>
+          <div class="faq-answer">
+            <p>No. Your skin photographs are processed entirely within your device using the local YOLO-UNet++ model. They are never transmitted to VitaCare servers, our employees, or any third party. Not even our engineers can access them.</p>
+          </div>
+        </details>
+        <details class="faq-item" role="listitem" id="faq-2">
+          <summary class="faq-question">What exactly is "federated learning"?</summary>
+          <div class="faq-answer">
+            <p>Federated learning is a machine learning approach where the AI model trains locally on each user's device. Instead of centralizing raw data, only anonymized mathematical updates (called "gradient updates") are aggregated. Think of it as learning from patterns without ever seeing the examples.</p>
+          </div>
+        </details>
+        <details class="faq-item" role="listitem" id="faq-3">
+          <summary class="faq-question">Is my journal text read by anyone?</summary>
+          <div class="faq-answer">
+            <p>No human reads your journal. Our NLP model runs on your device and generates only a wellbeing score (a number, not your words). The raw text of your entries never leaves your device unless you explicitly choose to export and share it yourself.</p>
+          </div>
+        </details>
+        <details class="faq-item" role="listitem" id="faq-4">
+          <summary class="faq-question">What happens to my data if I delete my account?</summary>
+          <div class="faq-answer">
+            <p>All data is permanently erased from your device. Any anonymized model contributions to our federated system are mathematically irreversible — they cannot be used to reconstruct your original data. You can export a full FHIR-compliant bundle of your health records before deleting.</p>
+          </div>
+        </details>
+        <details class="faq-item" role="listitem" id="faq-5">
+          <summary class="faq-question">How does my dermatologist access my data?</summary>
+          <div class="faq-answer">
+            <p>Only if you explicitly grant them access. When clinician access is enabled, your dermatologist can view your VASI score trends, DLQI scores, and wellbeing metrics — but not your raw images or journal entries. Access can be revoked at any time from the Privacy Center.</p>
+          </div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer (reuse pattern) -->
+  <footer class="site-footer" role="contentinfo">
+    <div class="container">
+      <div class="footer-bottom" style="border-top: 1px solid var(--border-color); padding-top: var(--space-6); text-align:center;">
+        <p class="footer-copy">© 2026 VitaCare AI · <a href="#" class="footer-link">Privacy Policy</a> · <a href="#" class="footer-link">Terms of Service</a> · Built with care for every skin tone.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/privacy.js"></script>
+</body>
+</html>

@@ -1,0 +1,24 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Create Account — VitaCare AI</title>
+  <meta http-equiv="refresh" content="0; url=login.html"/>
+  <link rel="stylesheet" href="css/global.css">
+  <script src="js/theme.js"></script>
+  <style>
+    body { min-height:100vh; display:flex; align-items:center; justify-content:center;
+           flex-direction:column; gap:1rem; font-family:var(--font-body); background:var(--bg-primary); }
+    .redirect-card { text-align:center; padding:2rem; }
+    .redirect-card p { color:var(--text-muted); margin-bottom:1rem; }
+  </style>
+</head>
+<body>
+  <div class="redirect-card">
+    <p>Registration now happens via Google Sign-In. Redirecting&hellip;</p>
+    <a href="login.html" class="btn btn-primary">Continue with Google</a>
+  </div>
+  <script>window.location.replace('login.html');</script>
+</body>
+</html>

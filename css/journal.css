@@ -1,0 +1,736 @@
+/* =====================================================
+   Journal — Specific Styles
+   ===================================================== */
+
+/* ─── Layout ──────────────────────────────────────────── */
+.journal-layout {
+  display: grid;
+  grid-template-columns: 260px 1fr 260px;
+  min-height: calc(100vh - var(--nav-height));
+}
+
+/* ─── Sidebar shared ──────────────────────────────────── */
+.journal-sidebar,
+.journal-history {
+  background: var(--surface-card);
+  border-right: 1px solid var(--border-color);
+  overflow-y: auto;
+  max-height: calc(100vh - var(--nav-height));
+  position: sticky;
+  top: var(--nav-height);
+}
+
+.journal-history {
+  border-right: none;
+  border-left: 1px solid var(--border-color);
+}
+
+.journal-sidebar-content {
+  padding: var(--space-6);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+.journal-section-title {
+  font-size: var(--font-size-xs);
+  font-weight: 700;
+  letter-spacing: var(--letter-spacing-wider);
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: var(--space-3);
+}
+
+/* ─── Mood Selector ───────────────────────────────────── */
+.mood-checkin-section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.mood-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-2);
+}
+
+.mood-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-2);
+  border-radius: var(--radius-lg);
+  border: 1.5px solid var(--border-color);
+  background: var(--surface-bg);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.mood-btn:hover {
+  border-color: var(--color-primary);
+  background: var(--color-primary-glow);
+  transform: scale(1.03);
+}
+
+.mood-btn.selected {
+  border-color: var(--color-primary);
+  background: var(--color-primary-glow);
+  box-shadow: 0 0 12px var(--color-primary-glow);
+}
+
+.mood-emoji {
+  font-size: 1.5rem;
+  line-height: 1;
+}
+
+.mood-label {
+  font-size: var(--font-size-xs);
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+/* ─── Mood Ring ───────────────────────────────────────── */
+.mood-ring-wrap {
+  display: flex;
+  justify-content: center;
+}
+
+.mood-ring {
+  width: 100px;
+  height: 100px;
+}
+
+/* ─── Streak ──────────────────────────────────────────── */
+.streak-section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.streak-display {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.streak-fire {
+  font-size: 2rem;
+}
+
+.streak-num {
+  font-family: var(--font-display);
+  font-size: var(--font-size-3xl);
+  font-weight: 800;
+  background: var(--gradient-warm);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  line-height: 1;
+}
+
+.streak-label-text {
+  font-size: var(--font-size-xs);
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+.streak-calendar {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.cal-label {
+  font-size: var(--font-size-xs);
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.cal-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+}
+
+.cal-day {
+  height: 20px;
+  border-radius: 4px;
+  background: var(--border-color);
+  transition: background var(--transition-fast);
+}
+
+.cal-active {
+  background: linear-gradient(135deg, #F5A623, #FF6B8A);
+  opacity: 0.85;
+}
+
+.cal-today {
+  background: var(--gradient-primary);
+  box-shadow: 0 0 8px rgba(108, 99, 255, 0.4);
+}
+
+/* ─── Clinical Checks Due ─────────────────────────────── */
+.checks-due-section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.check-due-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.check-due-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-color);
+  background: var(--surface-bg);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  width: 100%;
+  text-align: left;
+  color: var(--text-primary);
+}
+
+.check-due-item:hover {
+  border-color: var(--color-primary);
+  background: var(--color-primary-glow);
+}
+
+.check-due-urgent {
+  border-color: rgba(108, 99, 255, 0.3);
+  background: var(--color-primary-glow);
+}
+
+.check-due-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-md);
+  background: var(--color-primary-glow);
+  color: var(--color-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.check-due-icon-muted {
+  background: var(--border-color);
+  color: var(--text-muted);
+}
+
+.check-due-text {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.check-due-name {
+  font-size: var(--font-size-sm);
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.check-due-timing {
+  font-size: var(--font-size-xs);
+  color: var(--text-muted);
+}
+
+/* ─── Journal Main ────────────────────────────────────── */
+.journal-main {
+  padding: var(--space-8) var(--space-10);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+  background: var(--surface-bg);
+  min-width: 0;
+  position: relative;
+}
+
+/* ─── Editor Header ───────────────────────────────────── */
+.journal-editor-header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.journal-date-display {
+  font-family: var(--font-serif);
+  font-size: var(--font-size-2xl);
+  color: var(--text-primary);
+  font-weight: 400;
+  font-style: italic;
+}
+
+.journal-prompts {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--font-size-sm);
+  color: var(--text-muted);
+  font-style: italic;
+}
+
+/* ─── Background Orbs in Editor ──────────────────────── */
+.journal-editor-wrap {
+  position: relative;
+}
+
+.journal-bg-orbs {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  border-radius: inherit;
+  z-index: 0;
+}
+
+.j-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: 0.06;
+}
+
+.j-orb-1 {
+  width: 400px;
+  height: 400px;
+  background: var(--color-primary);
+  top: -100px;
+  right: -50px;
+  animation: float 12s ease-in-out infinite;
+}
+
+.j-orb-2 {
+  width: 300px;
+  height: 300px;
+  background: var(--color-accent);
+  bottom: -80px;
+  left: -30px;
+  animation: float 15s ease-in-out infinite reverse;
+}
+
+/* ─── Journal Paper ───────────────────────────────────── */
+.journal-paper {
+  padding: var(--space-6) var(--space-8);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  position: relative;
+  z-index: 1;
+  border: 1px solid var(--border-color);
+  box-shadow: var(--shadow-lg);
+}
+
+.journal-title-row {
+  border-bottom: 1px solid var(--border-color);
+  padding-bottom: var(--space-4);
+}
+
+.journal-title-input {
+  width: 100%;
+  background: none;
+  border: none;
+  outline: none;
+  font-family: var(--font-serif);
+  font-size: var(--font-size-2xl);
+  color: var(--text-primary);
+  font-style: italic;
+  font-weight: 400;
+}
+
+.journal-title-input::placeholder {
+  color: var(--text-muted);
+}
+
+.journal-textarea {
+  width: 100%;
+  min-height: 280px;
+  background: none;
+  border: none;
+  outline: none;
+  resize: none;
+  font-family: var(--font-body);
+  font-size: var(--font-size-base);
+  color: var(--text-primary);
+  line-height: var(--line-height-relaxed);
+}
+
+.journal-textarea::placeholder {
+  color: var(--text-muted);
+  font-style: italic;
+  line-height: var(--line-height-relaxed);
+}
+
+/* ─── Sentiment Strip ─────────────────────────────────── */
+.journal-sentiment-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-3) var(--space-4);
+  background: var(--surface-bg);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  gap: var(--space-4);
+}
+
+.sentiment-indicator {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.sentiment-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+
+.sentiment-positive-dot { background: var(--color-success); }
+.sentiment-neutral-dot  { background: var(--color-warning); }
+.sentiment-negative-dot { background: var(--color-danger); }
+
+.sentiment-text {
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.sentiment-privacy-note {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  font-size: var(--font-size-xs);
+  color: var(--text-muted);
+}
+
+/* ─── Toolbar ─────────────────────────────────────────── */
+.journal-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.toolbar-left {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.toolbar-right {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.word-count {
+  font-size: var(--font-size-xs);
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.journal-time {
+  font-size: var(--font-size-xs);
+  color: var(--text-muted);
+}
+
+.toolbar-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: none;
+  border: 1px solid var(--border-color);
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.toolbar-btn:hover {
+  color: var(--color-primary);
+  border-color: var(--color-primary);
+  background: var(--color-primary-glow);
+}
+
+/* ─── Questionnaire ───────────────────────────────────── */
+.questionnaire-panel {
+  padding: var(--space-6) var(--space-8);
+}
+
+.questionnaire-header {
+  cursor: pointer;
+  user-select: none;
+}
+
+.questionnaire-title-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+
+.questionnaire-subtitle {
+  font-size: var(--font-size-sm);
+  color: var(--text-muted);
+  margin-top: var(--space-2);
+}
+
+.accordion-arrow {
+  flex-shrink: 0;
+  color: var(--text-muted);
+  transition: transform var(--transition-fast);
+}
+
+.questionnaire-body-collapsed .accordion-arrow {
+  transform: rotate(-90deg);
+}
+
+.questionnaire-body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  margin-top: var(--space-6);
+}
+
+.questionnaire-note {
+  font-size: var(--font-size-sm);
+  color: var(--text-secondary);
+  line-height: var(--line-height-relaxed);
+  padding: var(--space-3) var(--space-4);
+  background: var(--color-primary-glow);
+  border-radius: var(--radius-lg);
+  border-left: 3px solid var(--color-primary);
+}
+
+.phq-scale-header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  border-bottom: 1px solid var(--border-color);
+  padding-bottom: var(--space-3);
+}
+
+.scale-labels {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--space-2);
+  flex: 1;
+}
+
+.scale-labels span {
+  font-size: var(--font-size-xs);
+  color: var(--text-muted);
+  text-align: center;
+  font-weight: 500;
+}
+
+.phq-questions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.phq-question {
+  display: flex;
+  align-items: center;
+  gap: var(--space-6);
+  padding: var(--space-3) 0;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.phq-label {
+  flex: 1;
+  font-size: var(--font-size-sm);
+  color: var(--text-secondary);
+  font-weight: 500;
+  line-height: var(--line-height-relaxed);
+  cursor: default;
+}
+
+.phq-options {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--space-2);
+  flex-shrink: 0;
+  min-width: 200px;
+}
+
+.phq-option {
+  display: flex;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.phq-option input[type="radio"] {
+  display: none;
+}
+
+.phq-radio {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 2px solid var(--border-strong);
+  display: block;
+  transition: all var(--transition-fast);
+  cursor: pointer;
+}
+
+.phq-option:has(input:checked) .phq-radio,
+.phq-radio-checked {
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+  box-shadow: 0 0 8px var(--color-primary-glow);
+}
+
+.phq-option:hover .phq-radio {
+  border-color: var(--color-primary);
+  transform: scale(1.1);
+}
+
+/* ─── PHQ-9 Support Note ──────────────────────────────── */
+.phq9-support-note {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  padding: var(--space-4) var(--space-5);
+  background: linear-gradient(135deg, rgba(108, 99, 255, 0.08), rgba(78, 205, 196, 0.06));
+  border: 1px solid rgba(108, 99, 255, 0.2);
+  border-radius: var(--radius-xl);
+}
+
+.phq9-note-title {
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: var(--space-2);
+}
+
+.phq9-support-note p {
+  font-size: var(--font-size-sm);
+  color: var(--text-secondary);
+  line-height: var(--line-height-relaxed);
+}
+
+.phq9-support-note a {
+  color: var(--color-primary);
+  font-weight: 600;
+}
+
+/* ─── Questionnaire Footer ────────────────────────────── */
+.questionnaire-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--border-color);
+}
+
+.phq-score-display {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.phq-score-label {
+  font-size: var(--font-size-sm);
+  color: var(--text-muted);
+}
+
+.phq-score-val {
+  font-size: var(--font-size-lg);
+  font-weight: 800;
+  color: var(--text-primary);
+  font-family: var(--font-display);
+}
+
+/* ─── Past Entries (Right Sidebar) ───────────────────── */
+.journal-history {
+  padding: var(--space-6);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.past-entry-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.past-entry {
+  padding: var(--space-4);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-color);
+  background: var(--surface-bg);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.past-entry:hover {
+  border-color: var(--border-strong);
+  background: var(--color-primary-glow);
+}
+
+.past-entry-active {
+  border-color: var(--color-primary);
+  background: var(--color-primary-glow);
+  box-shadow: var(--shadow-sm);
+}
+
+.past-entry-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--space-2);
+}
+
+.past-date {
+  font-size: var(--font-size-xs);
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.past-mood {
+  font-size: 10px;
+}
+
+.past-title {
+  font-size: var(--font-size-sm);
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: var(--space-1);
+}
+
+.past-preview {
+  font-size: var(--font-size-xs);
+  color: var(--text-muted);
+  line-height: var(--line-height-relaxed);
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+/* ─── Responsive ──────────────────────────────────────── */
+@media (max-width: 1200px) {
+  .journal-layout { grid-template-columns: 240px 1fr; }
+  .journal-history { display: none; }
+}
+
+@media (max-width: 860px) {
+  .journal-layout { grid-template-columns: 1fr; }
+  .journal-sidebar { position: static; max-height: none; }
+  .journal-main { padding: var(--space-5); }
+  .phq-question { flex-direction: column; align-items: flex-start; }
+  .phq-options { width: 100%; }
+}

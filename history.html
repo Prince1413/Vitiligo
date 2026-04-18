@@ -1,0 +1,210 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>History â€” VitaCare AI</title>
+  <meta name="description" content="View your complete scan and journal history with VASI trends over time."/>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/inner-page.css">
+  <script src="js/theme.js"></script>
+</head>
+<body>
+  <nav class="nav" role="navigation" aria-label="Main navigation">
+    <div class="nav-container">
+      <a href="index.html" class="nav-brand" aria-label="VitaCare AI home">
+        <div class="nav-logo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M12 2C6.48 2 2 6.48 2 12C2 17.52 6.48 22 12 22C17.52 22 22 17.52 22 12C22 6.48 17.52 2 12 2Z" fill="white" fill-opacity="0.3"/><path d="M8 12C8 9.79 9.79 8 12 8C14.21 8 16 9.79 16 12C16 14.21 14.21 16 12 16" stroke="white" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="12" r="2" fill="white"/></svg></div>
+        <span class="nav-brand-name">VitaCare AI</span>
+      </a>
+      <div class="nav-links" role="list">
+        <a href="index.html" class="nav-link" role="listitem">Home</a>
+        <a href="dashboard.html" class="nav-link" role="listitem">Dashboard</a>
+        <a href="scanner.html" class="nav-link" role="listitem">Scanner</a>
+        <a href="journal.html" class="nav-link" role="listitem">Journal</a>
+        <a href="privacy.html" class="nav-link" role="listitem">Privacy</a>
+      </div>
+      <div class="nav-actions">
+        <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme"><span class="theme-icon"></span></button>
+        <button class="dash-user-btn" id="userMenuBtn" aria-label="User menu" aria-haspopup="true" aria-expanded="false">
+          <div class="dash-user-avatar" id="navUserAvatar">PR</div>
+          <span class="dash-user-name" id="navUserName">Prince</span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="user-dropdown" id="userDropdown" role="menu" style="display:none">
+          <a href="profile.html" class="dropdown-item" role="menuitem"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>My Profile</a>
+          <a href="settings.html" class="dropdown-item" role="menuitem"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93l-1.41 1.41M4.93 4.93l1.41 1.41M4.93 19.07l1.41-1.41M19.07 19.07l-1.41-1.41M12 2v2M12 20v2M2 12h2M20 12h2"/></svg>Settings</a>
+          <div class="dropdown-divider" role="separator"></div>
+          <button class="dropdown-item dropdown-item-danger" id="logoutBtn" role="menuitem"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>Sign Out</button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <div class="dash-layout">
+    <aside class="dash-sidebar" role="complementary">
+      <nav class="sidebar-nav" aria-label="Sidebar navigation">
+        <a href="dashboard.html" class="sidebar-item" id="sidebar-overview"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg><span>Overview</span></a>
+        <a href="scanner.html" class="sidebar-item"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg><span>AI Scanner</span></a>
+        <a href="journal.html" class="sidebar-item"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg><span>Journal</span></a>
+        <a href="clinician.html" class="sidebar-item"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg><span>Clinician</span></a>
+        <a href="history.html" class="sidebar-item sidebar-item-active"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="12 8 12 12 14 14"/><path d="M3.05 11a9 9 0 1 0 .5-4"/><polyline points="3 7 3 11 7 11"/></svg><span>History</span></a>
+        <div class="sidebar-divider" aria-hidden="true"></div>
+        <a href="privacy.html" class="sidebar-item"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg><span>Privacy</span></a>
+        <a href="settings.html" class="sidebar-item"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93l-1.41 1.41M4.93 4.93l1.41 1.41M4.93 19.07l1.41-1.41M19.07 19.07l-1.41-1.41M12 2v2M12 20v2M2 12h2M20 12h2"/></svg><span>Settings</span></a>
+      </nav>
+    </aside>
+
+    <main class="dash-main inner-page-main" role="main" id="main-content">
+      <div class="inner-page-header">
+        <div>
+          <h1 class="heading-2">Scan & Journal History</h1>
+          <p class="text-muted">Your complete record â€” all scans, assessments, and journal entries</p>
+        </div>
+        <div style="display:flex;gap:8px;">
+          <div class="history-filter-tabs" role="tablist" aria-label="Filter history">
+            <button class="chart-tab chart-tab-active" id="filter-all" role="tab" aria-selected="true">All</button>
+            <button class="chart-tab" id="filter-scans" role="tab" aria-selected="false">Scans</button>
+            <button class="chart-tab" id="filter-journals" role="tab" aria-selected="false">Journals</button>
+            <button class="chart-tab" id="filter-assessments" role="tab" aria-selected="false">Assessments</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Timeline â€” rendered by JS from localStorage -->
+      <section class="card inner-section history-timeline" aria-label="Activity timeline">
+        <div id="historyTimeline">
+          <!-- populated by script below -->
+        </div>
+      </section>
+    </main>
+  </div>
+
+    <!-- Supabase SDK -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+  <script src="js/supabase-config.js"></script>
+  <script src="js/supabase-client.js"></script>
+  <script src="js/db.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/nav-common.js"></script>
+  <script>
+    Auth.requireAuth();
+
+    const SCAN_ICON = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>`;
+
+    function formatEntryDate(isoOrTs) {
+      const d = new Date(isoOrTs), now = new Date();
+      const diff = Math.floor((now - d) / 86400000);
+      const time = d.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' });
+      if (diff === 0) return 'Today &middot; ' + time;
+      if (diff === 1) return 'Yesterday &middot; ' + time;
+      return d.toLocaleDateString('en-GB', { day:'numeric', month:'short', year:'numeric' }) + ' &middot; ' + time;
+    }
+
+    function monthKey(isoOrTs) {
+      return new Date(isoOrTs).toLocaleDateString('en-GB', { month:'long', year:'numeric' });
+    }
+
+    function renderScans(scans) {
+      const timeline = document.getElementById('historyTimeline');
+      if (!scans || scans.length === 0) {
+        timeline.innerHTML = `<div style="padding:3rem 1.5rem;text-align:center;color:var(--text-muted);">
+          <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"
+            stroke-linecap="round" stroke-linejoin="round" style="margin:0 auto 1rem;display:block;opacity:0.3;">
+            <polyline points="12 8 12 12 14 14"/><path d="M3.05 11a9 9 0 1 0 .5-4"/>
+            <polyline points="3 7 3 11 7 11"/></svg>
+          <p style="font-size:var(--font-size-base);font-weight:700;margin-bottom:6px;">No scans yet</p>
+          <p style="font-size:var(--font-size-sm);margin-bottom:1.5rem;">Your scan results will appear here after your first VASI scan.</p>
+          <a href="scanner.html" class="btn btn-primary btn-sm">Take Your First Scan</a></div>`;
+        return;
+      }
+      const groups = {}, orderedKeys = [];
+      scans.forEach(s => {
+        const ts = s.created_at || s.ts, mk = monthKey(ts);
+        if (!groups[mk]) { groups[mk] = []; orderedKeys.push(mk); }
+        groups[mk].push(s);
+      });
+      let html = '';
+      orderedKeys.forEach(mk => {
+        const entries = groups[mk].map((scan, i) => {
+          const prev = groups[mk][i + 1];
+          const vasiVal = scan.vasi_score != null ? scan.vasi_score : scan.vasi;
+          const prevVasi = prev ? (prev.vasi_score != null ? prev.vasi_score : prev.vasi) : null;
+          const ts = scan.created_at || scan.ts, region = scan.region || 'Unknown';
+          let changeText = '';
+          if (prev && vasiVal != null && prevVasi != null) {
+            const diff = (vasiVal - prevVasi).toFixed(1);
+            changeText = ' &middot; ' + (parseFloat(diff) <= 0 ? '&#8595;' : '&#8593;') + ' ' + Math.abs(diff) + ' from last';
+          }
+          const vasiDisplay = vasiVal != null ? parseFloat(vasiVal).toFixed(1) : '&mdash;';
+          return `<div class="history-entry" data-type="scan" data-ts="${Date.parse(ts)||ts}" data-vasi="${vasiVal}" data-region="${region}">
+            <div class="history-entry-icon history-icon-scan" aria-hidden="true">${SCAN_ICON}</div>
+            <div class="history-entry-content">
+              <div class="history-entry-meta">
+                <span class="history-entry-date">${formatEntryDate(ts)}</span>
+                <span class="badge badge-success">Scan</span>
+              </div>
+              <p class="history-entry-title">${region} Scan</p>
+              <p class="history-entry-detail">VASI: <strong>${vasiDisplay}</strong>${changeText}</p>
+            </div>
+            <button class="btn btn-ghost btn-sm history-view-btn" aria-label="View scan details">View</button>
+          </div>`;
+        }).join('');
+        html += `<div class="history-month-group"><h2 class="history-month-label">${mk}</h2><div class="history-items">${entries}</div></div>`;
+      });
+      timeline.innerHTML = html;
+    }
+
+    async function loadHistory() {
+      const timeline = document.getElementById('historyTimeline');
+      timeline.innerHTML = `<div style="padding:2.5rem;text-align:center;color:var(--text-muted);">
+        <div style="width:36px;height:36px;border:3px solid var(--border-color);border-top-color:var(--color-primary);
+             border-radius:50%;animation:histSpin .9s linear infinite;margin:0 auto 1rem;"></div>
+        <p style="font-size:0.875rem;">Loading your history from the cloud&hellip;</p>
+        <style>@keyframes histSpin{to{transform:rotate(360deg)}}</style></div>`;
+
+      let scans = [];
+      if (window.DB) { try { scans = await DB.getHistory(200); } catch(e) { console.warn('[History]', e); } }
+
+      if (scans.length === 0) {
+        const user = window.Auth ? Auth.getUser() : null;
+        const key  = user ? 'vitacare_scans_' + user.username : null;
+        try {
+          const local = key ? JSON.parse(localStorage.getItem(key) || '[]') : [];
+          if (local.length) {
+            scans = local.map(l => ({ vasi_score: l.vasi, region: l.region, created_at: new Date(l.ts).toISOString() }))
+                         .sort((a,b) => new Date(b.created_at) - new Date(a.created_at));
+          }
+        } catch {}
+      }
+      renderScans(scans);
+    }
+
+    loadHistory();
+
+    document.querySelectorAll('.history-filter-tabs .chart-tab').forEach(btn => {
+      btn.addEventListener('click', function() {
+        document.querySelectorAll('.history-filter-tabs .chart-tab').forEach(b => {
+          b.classList.remove('chart-tab-active'); b.setAttribute('aria-selected','false');
+        });
+        this.classList.add('chart-tab-active'); this.setAttribute('aria-selected','true');
+        const filter = this.id.replace('filter-','');
+        document.querySelectorAll('.history-entry').forEach(e => {
+          e.style.display = (filter==='all'||(filter==='scans'&&e.dataset.type==='scan')||
+            (filter==='journals'&&e.dataset.type==='journal')||(filter==='assessments'&&e.dataset.type==='assessment')) ? '' : 'none';
+        });
+      });
+    });
+
+    document.addEventListener('click', function(e) {
+      if (!e.target.classList.contains('history-view-btn')) return;
+      const el = e.target.closest('.history-entry');
+      alert('Scan Details\n\nRegion: '+(el?.dataset.region||'Unknown')+'\nVASI Score: '+(el?.dataset.vasi||'-')+
+        '\nDate: '+(el?.dataset.ts?new Date(parseInt(el.dataset.ts)).toLocaleString():'-'));
+    });
+  </script>
+</body>
+</html>

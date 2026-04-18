@@ -1,0 +1,523 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VitaCare AI — Healing the Skin, Supporting the Mind</title>
+  <meta name="description" content="VitaCare AI is a pioneering multimodal digital health platform dedicated to holistic vitiligo management — fusing AI-powered VASI skin scoring with NLP-driven mental wellness tracking." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/landing.css">
+  <script src="js/theme.js"></script>
+</head>
+<body>
+
+  <!-- ── Navigation ───────────────────────────────────── -->
+  <nav class="nav" role="navigation" aria-label="Main navigation">
+    <div class="nav-container">
+      <a href="index.html" class="nav-brand" aria-label="VitaCare AI home">
+        <div class="nav-logo" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 2C6.48 2 2 6.48 2 12C2 17.52 6.48 22 12 22C17.52 22 22 17.52 22 12C22 6.48 17.52 2 12 2Z" fill="white" fill-opacity="0.3"/>
+            <path d="M8 12C8 9.79 9.79 8 12 8C14.21 8 16 9.79 16 12C16 14.21 14.21 16 12 16" stroke="white" stroke-width="2" stroke-linecap="round"/>
+            <circle cx="12" cy="12" r="2" fill="white"/>
+            <path d="M12 4V2M12 22V20M4 12H2M22 12H20" stroke="white" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <span class="nav-brand-name">VitaCare AI</span>
+      </a>
+
+      <div class="nav-links" role="list">
+        <a href="#features" class="nav-link" role="listitem">Features</a>
+        <a href="#how-it-works" class="nav-link" role="listitem">How It Works</a>
+        <a href="#privacy" class="nav-link" role="listitem">Privacy</a>
+        <a href="#testimonials" class="nav-link" role="listitem">Stories</a>
+      </div>
+
+      <div class="nav-actions">
+        <button class="theme-toggle" id="themeToggleNav" aria-label="Toggle theme">
+          <span class="theme-icon"></span>
+        </button>
+        <a href="login.html" class="btn btn-ghost btn-sm" id="nav-signin-btn">Sign In</a>
+        <a href="signup.html" class="btn btn-primary btn-sm" id="nav-signup-btn">Sign Up</a>
+        <!-- Shown when logged in -->
+        <a href="dashboard.html" class="dash-user-btn" id="nav-user-area" style="display:none; text-decoration:none;">
+          <div class="dash-user-avatar nav-user-initials" aria-hidden="true" style="width:32px;height:32px;border-radius:50%;background:var(--gradient-primary);color:white;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;font-family:var(--font-display);">PR</div>
+          <span class="nav-user-name" style="font-size:var(--font-size-sm);font-weight:600;color:var(--text-primary);margin-left:6px;">Prince</span>
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ── Hero Section ──────────────────────────────────── -->
+  <section class="hero" aria-labelledby="hero-heading">
+    <div class="hero-bg" aria-hidden="true">
+      <div class="hero-orb hero-orb-1"></div>
+      <div class="hero-orb hero-orb-2"></div>
+      <div class="hero-orb hero-orb-3"></div>
+      <div class="hero-grid"></div>
+    </div>
+
+    <div class="container hero-container">
+      <div class="hero-content animate-fadeInUp">
+        <div class="label-tag mb-6">
+          <svg width="12" height="12" viewBox="0 0 12 12" fill="currentColor"><circle cx="6" cy="6" r="6" opacity="0.5"/><circle cx="6" cy="6" r="3"/></svg>
+          AI-Powered Vitiligo Care
+        </div>
+
+        <h1 id="hero-heading" class="hero-heading">
+          Healing the Skin,<br>
+          <span class="text-gradient">Supporting the Mind</span>
+        </h1>
+
+        <p class="hero-subtext">
+          The first multimodal health platform that tracks your vitiligo with clinical-grade AI imaging 
+          and tenderly monitors your emotional wellbeing — all in one unified, private workspace.
+        </p>
+
+        <div class="hero-actions">
+          <a href="signup.html" class="btn btn-primary btn-xl" id="hero-cta-primary">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3l14 9-14 9V3z"/></svg>
+            Begin Your Journey
+          </a>
+          <a href="#how-it-works" class="btn btn-ghost btn-xl" id="hero-cta-secondary">
+            See How It Works
+          </a>
+        </div>
+
+        <div class="hero-trust">
+          <div class="trust-item">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--color-success)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+            <span>HIPAA & GDPR Compliant</span>
+          </div>
+          <div class="trust-divider" aria-hidden="true">·</div>
+          <div class="trust-item">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--color-success)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+            <span>On-Device AI Processing</span>
+          </div>
+          <div class="trust-divider" aria-hidden="true">·</div>
+          <div class="trust-item">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--color-success)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+            <span>No Data Sold. Ever.</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-visual animate-fadeInUp delay-300" aria-hidden="true">
+        <div class="hero-mockup">
+          <div class="mockup-phone">
+            <div class="mockup-screen">
+              <div class="mockup-header">
+                <div class="mockup-logo-sm"></div>
+                <span>VitaCare AI</span>
+              </div>
+              <div class="mockup-vasi">
+                <div class="mockup-label">VASI Score</div>
+                <div class="mockup-score">2.4</div>
+                <div class="mockup-trend">↓ 18% this month</div>
+                <div class="mockup-sparkline">
+                  <svg viewBox="0 0 100 40" preserveAspectRatio="none">
+                    <defs>
+                      <linearGradient id="sparkGrad" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stop-color="#6C63FF" stop-opacity="0.4"/>
+                        <stop offset="100%" stop-color="#6C63FF" stop-opacity="0"/>
+                      </linearGradient>
+                    </defs>
+                    <path d="M0,35 L10,30 L20,28 L30,22 L40,25 L50,18 L60,15 L70,12 L80,10 L90,8 L100,6" fill="none" stroke="#6C63FF" stroke-width="2"/>
+                    <path d="M0,35 L10,30 L20,28 L30,22 L40,25 L50,18 L60,15 L70,12 L80,10 L90,8 L100,6 L100,40 L0,40 Z" fill="url(#sparkGrad)"/>
+                  </svg>
+                </div>
+              </div>
+              <div class="mockup-mood">
+                <div class="mockup-label">Wellbeing</div>
+                <div class="mockup-mood-bar">
+                  <div class="mockup-mood-fill" style="width:78%"></div>
+                </div>
+                <span class="mockup-mood-val">78 / 100</span>
+              </div>
+              <div class="mockup-nudge">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#6C63FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+                <span>You're making great progress!</span>
+              </div>
+            </div>
+          </div>
+          <div class="mockup-glow-ring animate-pulse-glow"></div>
+        </div>
+        <img src="assets/hero.png" alt="Diverse individuals with vitiligo smiling together, representing inclusive skin health care" class="hero-illustration animate-float" />
+      </div>
+    </div>
+
+    <!-- Stats bar -->
+    <div class="hero-stats-bar">
+      <div class="container">
+        <div class="stats-row">
+          <div class="hero-stat">
+            <span class="hero-stat-value">94.7%</span>
+            <span class="hero-stat-label">VASI Detection Accuracy</span>
+          </div>
+          <div class="stats-sep" aria-hidden="true"></div>
+          <div class="hero-stat">
+            <span class="hero-stat-value">12k+</span>
+            <span class="hero-stat-label">Patients Supported</span>
+          </div>
+          <div class="stats-sep" aria-hidden="true"></div>
+          <div class="hero-stat">
+            <span class="hero-stat-value">0 bytes</span>
+            <span class="hero-stat-label">Skin Data Uploaded to Cloud</span>
+          </div>
+          <div class="stats-sep" aria-hidden="true"></div>
+          <div class="hero-stat">
+            <span class="hero-stat-value">6 Types</span>
+            <span class="hero-stat-label">All Fitzpatrick Skin Types Supported</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Features Section ──────────────────────────────── -->
+  <section class="section features-section" id="features" aria-labelledby="features-heading">
+    <div class="container">
+      <div class="section-header text-center">
+        <div class="label-tag mb-4">Platform Features</div>
+        <h2 id="features-heading" class="heading-2 mb-4">
+          Two worlds of care,<br><span class="text-gradient">perfectly unified</span>
+        </h2>
+        <p class="section-subtitle">
+          VitaCare AI bridges the clinical gap by combining objective dermatological measurement 
+          with empathetic mental health support in a single, seamless experience.
+        </p>
+      </div>
+
+      <div class="features-grid">
+        <!-- Feature 1: YOLO-UNet++ Scanning -->
+        <article class="feature-card feature-card-primary" aria-label="AI Skin Scanning">
+          <div class="feature-icon-wrap">
+            <div class="feature-icon">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><circle cx="12" cy="10" r="3"/><path d="M7 10h1M16 10h1M12 7v1M12 13v1"/><path d="M12 17v4M8 21h8"/></svg>
+            </div>
+          </div>
+          <h3 class="feature-title">YOLO-UNet++ Skin Analysis</h3>
+          <p class="feature-desc">
+            Clinical-grade AI powered by our proprietary YOLO-UNet++ architecture automatically 
+            measures your VASI score from a simple smartphone photo. Calibrated for all six 
+            Fitzpatrick skin types with 94.7% accuracy.
+          </p>
+          <ul class="feature-bullets">
+            <li><span class="bullet-dot"></span>Real-time AR guidance for standardized capture</li>
+            <li><span class="bullet-dot"></span>Automatic lesion segmentation & tracking</li>
+            <li><span class="bullet-dot"></span>Longitudinal trend visualization</li>
+          </ul>
+          <a href="scanner.html" class="btn btn-primary btn-sm feature-cta" id="feat-scanner-link">Try AI Scanner →</a>
+        </article>
+
+        <!-- Feature 2: NLP Mental Health Journal -->
+        <article class="feature-card feature-card-accent" aria-label="Mental Health Journal">
+          <div class="feature-icon-wrap">
+            <div class="feature-icon feature-icon-accent">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+            </div>
+          </div>
+          <h3 class="feature-title">NLP-Powered Wellness Journal</h3>
+          <p class="feature-desc">
+            Write freely in your secure daily journal. Our NLP engine gently analyzes emotional 
+            valence, PHQ-9 patterns, and DLQI impact — surfacing insights without alarming 
+            pop-ups or clinical coldness.
+          </p>
+          <ul class="feature-bullets">
+            <li><span class="bullet-dot bullet-dot-accent"></span>Non-intrusive background sentiment analysis</li>
+            <li><span class="bullet-dot bullet-dot-accent"></span>Integrated PHQ-9 & DLQI questionnaires</li>
+            <li><span class="bullet-dot bullet-dot-accent"></span>Adaptive empathetic nudges</li>
+          </ul>
+          <a href="journal.html" class="btn btn-ghost btn-sm feature-cta" id="feat-journal-link">Open Journal →</a>
+        </article>
+
+        <!-- Feature 3: Holistic Dashboard -->
+        <article class="feature-card feature-card-warm" aria-label="Holistic Dashboard">
+          <div class="feature-icon-wrap">
+            <div class="feature-icon feature-icon-warm">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+            </div>
+          </div>
+          <h3 class="feature-title">Data Fusion Dashboard</h3>
+          <p class="feature-desc">
+            Visualize the connection between your skin health and your emotional state on a single, 
+            beautiful chart. Understand how your vitiligo journey and mental wellness co-evolve 
+            over time.
+          </p>
+          <ul class="feature-bullets">
+            <li><span class="bullet-dot bullet-dot-warm"></span>VASI + Wellbeing dual-axis timeline</li>
+            <li><span class="bullet-dot bullet-dot-warm"></span>Clinician-shareable progress reports</li>
+            <li><span class="bullet-dot bullet-dot-warm"></span>Personalized milestone celebration</li>
+          </ul>
+          <a href="dashboard.html" class="btn btn-ghost btn-sm feature-cta" id="feat-dashboard-link">View Dashboard →</a>
+        </article>
+
+        <!-- Feature 4: Privacy -->
+        <article class="feature-card feature-card-privacy" aria-label="Privacy Protection">
+          <div class="feature-icon-wrap">
+            <div class="feature-icon feature-icon-privacy">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            </div>
+          </div>
+          <h3 class="feature-title">Federated Learning Privacy</h3>
+          <p class="feature-desc">
+            Your skin photos never leave your device. Our federated learning architecture trains 
+            the AI locally — only anonymized model updates are shared. Full HIPAA and GDPR 
+            compliance, by design.
+          </p>
+          <ul class="feature-bullets">
+            <li><span class="bullet-dot bullet-dot-privacy"></span>On-device AI processing only</span></li>
+            <li><span class="bullet-dot bullet-dot-privacy"></span>Zero raw photo cloud uploads</li>
+            <li><span class="bullet-dot bullet-dot-privacy"></span>End-to-end encrypted data vault</li>
+          </ul>
+          <a href="privacy.html" class="btn btn-ghost btn-sm feature-cta" id="feat-privacy-link">Learn More →</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── How It Works ──────────────────────────────────── -->
+  <section class="section how-section" id="how-it-works" aria-labelledby="how-heading">
+    <div class="container">
+      <div class="section-header text-center">
+        <div class="label-tag mb-4">Your Journey</div>
+        <h2 id="how-heading" class="heading-2 mb-4">
+          Get started in <span class="text-gradient">three simple steps</span>
+        </h2>
+      </div>
+
+      <div class="steps-row">
+        <div class="step-card" id="step-1">
+          <div class="step-number" aria-hidden="true">01</div>
+          <div class="step-icon-wrap">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          </div>
+          <h3 class="step-title">Create your profile</h3>
+          <p class="step-desc">Set up your health profile, note your vitiligo locations on the 3D body map, and import any existing dermatology records.</p>
+        </div>
+
+        <div class="step-connector" aria-hidden="true">
+          <svg width="40" height="20" viewBox="0 0 40 20"><path d="M0 10 Q20 0 40 10" stroke="var(--color-primary)" stroke-width="1.5" fill="none" stroke-dasharray="4 3"/></svg>
+        </div>
+
+        <div class="step-card" id="step-2">
+          <div class="step-number" aria-hidden="true">02</div>
+          <div class="step-icon-wrap">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+          </div>
+          <h3 class="step-title">Scan & Journal daily</h3>
+          <p class="step-desc">Take a guided photo with our AR scanner and write freely in your wellness journal. Both take under 5 minutes combined.</p>
+        </div>
+
+        <div class="step-connector" aria-hidden="true">
+          <svg width="40" height="20" viewBox="0 0 40 20"><path d="M0 10 Q20 0 40 10" stroke="var(--color-primary)" stroke-width="1.5" fill="none" stroke-dasharray="4 3"/></svg>
+        </div>
+
+        <div class="step-card" id="step-3">
+          <div class="step-number" aria-hidden="true">03</div>
+          <div class="step-icon-wrap">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+          </div>
+          <h3 class="step-title">Track your progress</h3>
+          <p class="step-desc">Watch your VASI scores and wellbeing metrics evolve together in beautiful charts. Share reports directly with your dermatologist.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Testimonials ──────────────────────────────────── -->
+  <section class="section testimonials-section" id="testimonials" aria-labelledby="testimonials-heading">
+    <div class="container">
+      <div class="section-header text-center">
+        <div class="label-tag mb-4">Patient Stories</div>
+        <h2 id="testimonials-heading" class="heading-2 mb-4">
+          Voices of <span class="text-gradient">our community</span>
+        </h2>
+      </div>
+
+      <div class="testimonials-grid">
+        <blockquote class="testimonial-card" id="testimonial-1">
+          <div class="testimonial-stars" aria-label="5 stars">★★★★★</div>
+          <p class="testimonial-text">
+            "For the first time, I feel like my dermatologist and I speak the same language. 
+            The VASI charts I bring to appointments have completely transformed our conversations. 
+            My treatment is actually working because we can see it."
+          </p>
+          <footer class="testimonial-author">
+            <div class="testimonial-avatar testimonial-avatar-1" aria-hidden="true">
+              <span aria-hidden="true">AM</span>
+            </div>
+            <div>
+              <div class="testimonial-name">Amara M.</div>
+              <div class="testimonial-role">Patient, 3 years with vitiligo</div>
+            </div>
+          </footer>
+        </blockquote>
+
+        <blockquote class="testimonial-card testimonial-card-featured" id="testimonial-2">
+          <div class="testimonial-stars" aria-label="5 stars">★★★★★</div>
+          <p class="testimonial-text">
+            "The gentle nudges on bad days mean everything. When I'm struggling emotionally, 
+            VitaCare doesn't throw clinical terms at me — it just shows that it cares. 
+            That empathy makes all the difference in managing a chronic condition."
+          </p>
+          <footer class="testimonial-author">
+            <div class="testimonial-avatar testimonial-avatar-2" aria-hidden="true">
+              <span aria-hidden="true">RL</span>
+            </div>
+            <div>
+              <div class="testimonial-name">Rajiv L.</div>
+              <div class="testimonial-role">Patient, diagnosed at 28</div>
+            </div>
+          </footer>
+        </blockquote>
+
+        <blockquote class="testimonial-card" id="testimonial-3">
+          <div class="testimonial-stars" aria-label="5 stars">★★★★★</div>
+          <p class="testimonial-text">
+            "As a dermatologist, the longitudinal VASI data my patients now bring in is 
+            invaluable. The correlation with their DLQI scores helps me identify when 
+            additional psychosocial support is needed. This is the future of holistic care."
+          </p>
+          <footer class="testimonial-author">
+            <div class="testimonial-avatar testimonial-avatar-3" aria-hidden="true">
+              <span aria-hidden="true">Dr.C</span>
+            </div>
+            <div>
+              <div class="testimonial-name">Dr. Chioma A.</div>
+              <div class="testimonial-role">Consultant Dermatologist</div>
+            </div>
+          </footer>
+        </blockquote>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Privacy Preview Strip ────────────────────────── -->
+  <section class="section-sm privacy-strip" id="privacy" aria-labelledby="privacy-strip-heading">
+    <div class="container">
+      <div class="privacy-strip-inner">
+        <div class="privacy-strip-content">
+          <div class="label-tag mb-4">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            Privacy First
+          </div>
+          <h2 id="privacy-strip-heading" class="heading-2 mb-4">
+            Your skin photos stay on<br><span class="text-gradient">your device. Always.</span>
+          </h2>
+          <p class="section-subtitle">
+            We use federated learning — the same privacy-preserving technology trusted by 
+            major hospitals worldwide. Only anonymized model improvements are ever transmitted. 
+            Your intimate health data is yours, and yours alone.
+          </p>
+          <div class="privacy-badges">
+            <div class="privacy-badge">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              HIPAA Compliant
+            </div>
+            <div class="privacy-badge">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+              GDPR Compliant
+            </div>
+            <div class="privacy-badge">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="8" rx="2" ry="2"/><rect x="2" y="14" width="20" height="8" rx="2" ry="2"/><line x1="6" y1="6" x2="6.01" y2="6"/><line x1="6" y1="18" x2="6.01" y2="18"/></svg>
+              Federated Learning
+            </div>
+          </div>
+          <a href="privacy.html" class="btn btn-primary btn-lg mt-6" id="privacy-cta">Explore Our Privacy Architecture</a>
+        </div>
+        <div class="privacy-strip-visual" aria-hidden="true">
+          <img src="assets/privacy.png" alt="Federated learning architecture diagram showing privacy-preserving AI" class="privacy-img animate-float" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── CTA Banner ────────────────────────────────────── -->
+  <section class="cta-section" aria-labelledby="cta-heading">
+    <div class="container">
+      <div class="cta-inner">
+        <div class="cta-orb cta-orb-1" aria-hidden="true"></div>
+        <div class="cta-orb cta-orb-2" aria-hidden="true"></div>
+        <h2 id="cta-heading" class="cta-heading">
+          You deserve care that sees <em>all</em> of you.
+        </h2>
+        <p class="cta-sub">
+          Join thousands of patients who manage vitiligo with confidence, clarity, and compassion.
+        </p>
+        <a href="dashboard.html" class="btn btn-primary btn-xl" id="cta-final-btn">Start for Free — No Credit Card</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Footer ────────────────────────────────────────── -->
+  <footer class="site-footer" role="contentinfo">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="nav-brand" aria-label="VitaCare AI">
+            <div class="nav-logo" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M12 2C6.48 2 2 6.48 2 12C2 17.52 6.48 22 12 22C17.52 22 22 17.52 22 12C22 6.48 17.52 2 12 2Z" fill="white" fill-opacity="0.3"/><path d="M8 12C8 9.79 9.79 8 12 8C14.21 8 16 9.79 16 12C16 14.21 14.21 16 12 16" stroke="white" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="12" r="2" fill="white"/></svg>
+            </div>
+            <span class="nav-brand-name">VitaCare AI</span>
+          </a>
+          <p class="footer-tagline">Healing the Skin, Supporting the Mind.</p>
+          <p class="footer-legal">Not a replacement for professional medical advice. Always consult your dermatologist.</p>
+        </div>
+        <div class="footer-links-group">
+          <h4 class="footer-group-title">Platform</h4>
+          <ul>
+            <li><a href="dashboard.html" class="footer-link">Dashboard</a></li>
+            <li><a href="scanner.html" class="footer-link">AI Scanner</a></li>
+            <li><a href="journal.html" class="footer-link">Wellness Journal</a></li>
+            <li><a href="privacy.html" class="footer-link">Privacy Center</a></li>
+          </ul>
+        </div>
+        <div class="footer-links-group">
+          <h4 class="footer-group-title">Science</h4>
+          <ul>
+            <li><a href="#" class="footer-link">VASI Methodology</a></li>
+            <li><a href="#" class="footer-link">Federated Learning</a></li>
+            <li><a href="#" class="footer-link">PHQ-9 Integration</a></li>
+            <li><a href="#" class="footer-link">Research Papers</a></li>
+          </ul>
+        </div>
+        <div class="footer-links-group">
+          <h4 class="footer-group-title">Support</h4>
+          <ul>
+            <li><a href="#" class="footer-link">Help Center</a></li>
+            <li><a href="#" class="footer-link">Community Forum</a></li>
+            <li><a href="#" class="footer-link">Contact Us</a></li>
+            <li><a href="#" class="footer-link">Terms & Privacy</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p class="footer-copy">© 2026 VitaCare AI. All rights reserved. Built with care for every skin tone.</p>
+      </div>
+    </div>
+  </footer>
+
+    <!-- Supabase SDK -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+  <script src="js/supabase-config.js"></script>
+  <script src="js/supabase-client.js"></script>
+  <script src="js/db.js"></script>
+  <script src="js/auth.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      // If already logged in, hero CTA goes to dashboard
+      // If not logged in, hero CTA and final CTA go to signup
+      if (!Auth.isLoggedIn()) {
+        const heroCta  = document.getElementById('hero-cta-primary');
+        const finalCta = document.getElementById('cta-final-btn');
+        if (heroCta)  heroCta.href  = 'signup.html';
+        if (finalCta) finalCta.href = 'signup.html';
+      }
+    });
+  </script>
+</body>
+</html>

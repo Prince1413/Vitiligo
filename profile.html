@@ -1,0 +1,210 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>My Profile — VitaCare AI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/inner-page.css">
+  <script src="js/theme.js"></script>
+</head>
+<body>
+  <nav class="nav" role="navigation" aria-label="Main navigation">
+    <div class="nav-container">
+      <a href="index.html" class="nav-brand" aria-label="VitaCare AI home">
+        <div class="nav-logo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M12 2C6.48 2 2 6.48 2 12C2 17.52 6.48 22 12 22C17.52 22 22 17.52 22 12C22 6.48 17.52 2 12 2Z" fill="white" fill-opacity="0.3"/><path d="M8 12C8 9.79 9.79 8 12 8C14.21 8 16 9.79 16 12C16 14.21 14.21 16 12 16" stroke="white" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="12" r="2" fill="white"/></svg></div>
+        <span class="nav-brand-name">VitaCare AI</span>
+      </a>
+      <div class="nav-links" role="list">
+        <a href="index.html" class="nav-link" role="listitem">Home</a>
+        <a href="dashboard.html" class="nav-link" role="listitem">Dashboard</a>
+        <a href="scanner.html" class="nav-link" role="listitem">Scanner</a>
+        <a href="journal.html" class="nav-link" role="listitem">Journal</a>
+        <a href="privacy.html" class="nav-link" role="listitem">Privacy</a>
+      </div>
+      <div class="nav-actions">
+        <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme"><span class="theme-icon"></span></button>
+        <button class="dash-user-btn" id="userMenuBtn" aria-label="User menu" aria-haspopup="true" aria-expanded="false">
+          <div class="dash-user-avatar" id="navUserAvatar">PR</div>
+          <span class="dash-user-name" id="navUserName">Prince</span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="user-dropdown" id="userDropdown" role="menu" style="display:none">
+          <a href="profile.html" class="dropdown-item" role="menuitem"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>My Profile</a>
+          <a href="settings.html" class="dropdown-item" role="menuitem"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93l-1.41 1.41M4.93 4.93l1.41 1.41M4.93 19.07l1.41-1.41M19.07 19.07l-1.41-1.41M12 2v2M12 20v2M2 12h2M20 12h2"/></svg>Settings</a>
+          <div class="dropdown-divider" role="separator"></div>
+          <button class="dropdown-item dropdown-item-danger" id="logoutBtn" role="menuitem"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>Sign Out</button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <div class="dash-layout">
+    <aside class="dash-sidebar" role="complementary">
+      <nav class="sidebar-nav" aria-label="Sidebar navigation">
+        <a href="dashboard.html" class="sidebar-item"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg><span>Overview</span></a>
+        <a href="scanner.html" class="sidebar-item"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg><span>AI Scanner</span></a>
+        <a href="journal.html" class="sidebar-item"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg><span>Journal</span></a>
+        <a href="clinician.html" class="sidebar-item"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg><span>Clinician</span></a>
+        <a href="history.html" class="sidebar-item"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="12 8 12 12 14 14"/><path d="M3.05 11a9 9 0 1 0 .5-4"/><polyline points="3 7 3 11 7 11"/></svg><span>History</span></a>
+        <div class="sidebar-divider" aria-hidden="true"></div>
+        <a href="privacy.html" class="sidebar-item"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg><span>Privacy</span></a>
+        <a href="settings.html" class="sidebar-item"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93l-1.41 1.41M4.93 4.93l1.41 1.41M4.93 19.07l1.41-1.41M19.07 19.07l-1.41-1.41M12 2v2M12 20v2M2 12h2M20 12h2"/></svg><span>Settings</span></a>
+      </nav>
+    </aside>
+
+    <main class="dash-main inner-page-main" role="main" id="main-content">
+      <div class="inner-page-header">
+        <div>
+          <h1 class="heading-2">My Profile</h1>
+          <p class="text-muted">Manage your personal information and health settings</p>
+        </div>
+        <button class="btn btn-primary btn-sm" id="saveProfileBtn">Save Changes</button>
+      </div>
+
+      <!-- Profile Hero -->
+      <div class="profile-hero" style="
+        background: var(--gradient-card);
+        border: 1px solid var(--border-color);
+        border-radius: var(--radius-2xl);
+        box-shadow: var(--shadow-md);
+        display: flex;
+        align-items: center;
+        gap: 1.5rem;
+        padding: 1.5rem 1.75rem;
+        min-width: 0;
+      ">
+        <div class="profile-avatar-lg" id="profileAvatarLg" aria-hidden="true" style="
+          width: 90px;
+          height: 90px;
+          min-width: 90px;
+          max-width: 90px;
+          aspect-ratio: 1 / 1;
+          border-radius: 50%;
+          background: linear-gradient(135deg, #6C63FF 0%, #4ECDC4 100%);
+          color: white;
+          font-size: 2rem;
+          font-weight: 800;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          flex-shrink: 0;
+          flex-grow: 0;
+          align-self: center;
+          box-shadow: 0 0 30px rgba(108,99,255,0.25);
+          font-family: var(--font-display);
+        ">PR</div>
+        <div style="min-width: 0; flex: 1;">
+          <h2 class="profile-hero-name" id="profileHeroName">Prince</h2>
+          <p class="profile-hero-sub">Member since April 2026 · VitaCare AI Patient</p>
+          <div class="profile-hero-stats">
+            <div class="profile-stat-item">
+              <span class="profile-stat-val">21</span>
+              <span class="profile-stat-lbl">Day streak</span>
+            </div>
+            <div class="profile-stat-item">
+              <span class="profile-stat-val">2.4</span>
+              <span class="profile-stat-lbl">VASI score</span>
+            </div>
+            <div class="profile-stat-item">
+              <span class="profile-stat-val">78</span>
+              <span class="profile-stat-lbl">Wellbeing</span>
+            </div>
+            <div class="profile-stat-item">
+              <span class="profile-stat-val">47</span>
+              <span class="profile-stat-lbl">Entries</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+
+      <!-- Profile Form -->
+      <section class="card inner-section" aria-labelledby="personal-heading">
+        <h2 id="personal-heading" class="heading-3">Personal Information</h2>
+        <div class="profile-form">
+          <div class="profile-field">
+            <label class="profile-field-label" for="pf-firstname">First Name</label>
+            <input type="text" id="pf-firstname" class="profile-field-input" value="Prince" autocomplete="given-name"/>
+          </div>
+          <div class="profile-field">
+            <label class="profile-field-label" for="pf-lastname">Last Name</label>
+            <input type="text" id="pf-lastname" class="profile-field-input" value="" placeholder="Last name" autocomplete="family-name"/>
+          </div>
+          <div class="profile-field">
+            <label class="profile-field-label" for="pf-email">Email Address</label>
+            <input type="email" id="pf-email" class="profile-field-input" value="prince@vitacareai.health" autocomplete="email"/>
+          </div>
+          <div class="profile-field">
+            <label class="profile-field-label" for="pf-dob">Date of Birth</label>
+            <input type="date" id="pf-dob" class="profile-field-input"/>
+          </div>
+        </div>
+      </section>
+
+      <!-- Health Profile -->
+      <section class="card inner-section" aria-labelledby="health-heading">
+        <h2 id="health-heading" class="heading-3">Health Profile</h2>
+        <div class="profile-form">
+          <div class="profile-field">
+            <label class="profile-field-label" for="pf-skintype">Fitzpatrick Skin Type</label>
+            <select id="pf-skintype" class="profile-field-input" style="cursor:pointer;">
+              <option value="">Select skin type</option>
+              <option value="1">Type I — Very fair, always burns</option>
+              <option value="2">Type II — Fair, usually burns</option>
+              <option value="3">Type III — Medium, sometimes burns</option>
+              <option value="4" selected>Type IV — Olive, rarely burns</option>
+              <option value="5">Type V — Brown, very rarely burns</option>
+              <option value="6">Type VI — Dark brown/black</option>
+            </select>
+          </div>
+          <div class="profile-field">
+            <label class="profile-field-label" for="pf-diagnosed">Year Diagnosed</label>
+            <input type="number" id="pf-diagnosed" class="profile-field-input" placeholder="e.g. 2021" min="1900" max="2026"/>
+          </div>
+          <div class="profile-field">
+            <label class="profile-field-label" for="pf-treatment">Current Treatment</label>
+            <input type="text" id="pf-treatment" class="profile-field-input" placeholder="e.g. NB-UVB phototherapy" autocomplete="off"/>
+          </div>
+          <div class="profile-field">
+            <label class="profile-field-label" for="pf-dermatologist">Dermatologist</label>
+            <input type="text" id="pf-dermatologist" class="profile-field-input" value="Dr. Chioma Adeyemi" autocomplete="off"/>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+    <!-- Supabase SDK -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+  <script src="js/supabase-config.js"></script>
+  <script src="js/supabase-client.js"></script>
+  <script src="js/db.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/nav-common.js"></script>
+  <script>
+    Auth.requireAuth();
+
+    // Populate profile with user data
+    const user = Auth.getUser();
+    if (user) {
+      const avatarEl = document.getElementById('profileAvatarLg');
+      const nameEl   = document.getElementById('profileHeroName');
+      if (avatarEl) avatarEl.textContent = user.initials;
+      if (nameEl)   nameEl.textContent   = user.display;
+      const firstInput = document.getElementById('pf-firstname');
+      if (firstInput) firstInput.value = user.display;
+    }
+
+    document.getElementById('saveProfileBtn').addEventListener('click', function() {
+      this.textContent = '✓ Profile Saved!';
+      this.style.background = 'var(--color-success)';
+      setTimeout(() => { this.textContent = 'Save Changes'; this.style.background = ''; }, 2000);
+    });
+  </script>
+</body>
+</html>

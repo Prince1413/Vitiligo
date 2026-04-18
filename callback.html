@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Signing In… — VitaCare AI</title>
+  <meta name="robots" content="noindex"/>
+
+  <!-- Supabase SDK (must be first) -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+  <script src="js/supabase-config.js"></script>
+  <script src="js/supabase-client.js"></script>
+  <script src="js/db.js"></script>
+  <script src="js/auth.js"></script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/global.css">
+  <script src="js/theme.js"></script>
+
+  <style>
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 1.5rem;
+      background: var(--bg-primary);
+      font-family: var(--font-body);
+    }
+
+    .callback-card {
+      background: var(--surface-card);
+      border: 1px solid var(--border-color);
+      border-radius: 24px;
+      padding: 3rem 2.5rem;
+      text-align: center;
+      width: min(400px, 90vw);
+      box-shadow: 0 24px 60px rgba(0,0,0,0.2);
+    }
+
+    .spinner-ring {
+      width: 56px;
+      height: 56px;
+      border: 3px solid var(--border-color);
+      border-top-color: var(--color-primary);
+      border-radius: 50%;
+      animation: spin 0.9s linear infinite;
+      margin: 0 auto 1.5rem;
+    }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .callback-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 6px;
+    }
+
+    .callback-sub {
+      font-size: 0.875rem;
+      color: var(--text-muted);
+    }
+
+    .callback-error {
+      color: #ef4444;
+      font-size: 0.9rem;
+      margin-top: 1rem;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="callback-card" role="status" aria-live="polite" aria-label="Completing sign-in">
+    <div class="spinner-ring" id="spinner" aria-hidden="true"></div>
+    <p class="callback-title" id="callbackTitle">Signing you in…</p>
+    <p class="callback-sub" id="callbackSub">Completing Google authentication</p>
+    <p class="callback-error" id="callbackError"></p>
+  </div>
+
+  <script>
+    async function processCallback() {
+      const titleEl = document.getElementById('callbackTitle');
+      const subEl   = document.getElementById('callbackSub');
+      const errEl   = document.getElementById('callbackError');
+      const spinner = document.getElementById('spinner');
+
+      function showError(msg) {
+        spinner.style.display  = 'none';
+        titleEl.textContent    = 'Sign-in Failed';
+        subEl.textContent      = 'Please try again.';
+        errEl.textContent      = msg;
+        errEl.style.display    = 'block';
+        setTimeout(() => window.location.href = 'login.html?error=1', 3000);
+      }
+
+      try {
+        // Auth.handleCallback() processes the Supabase hash, sets cache, checks tutorial
+        const result = await Auth.handleCallback();
+
+        if (!result.ok) {
+          showError(result.error || 'Authentication failed.');
+          return;
+        }
+
+        titleEl.textContent = 'Welcome, ' + (result.user?.display || 'there') + '!';
+        subEl.textContent   = 'Redirecting to your dashboard…';
+
+        // Were we trying to visit a specific page?
+        const params   = new URLSearchParams(window.location.search);
+        const redirect = params.get('redirect') || 'dashboard.html';
+
+        setTimeout(() => window.location.href = redirect, 600);
+
+      } catch (err) {
+        console.error('[callback] Unexpected error:', err);
+        showError('An unexpected error occurred (' + err.message + ').');
+      }
+    }
+
+    // Run immediately — Supabase SDK needs the page to be fully loaded to process URL hash
+    window.addEventListener('load', processCallback);
+  </script>
+</body>
+</html>

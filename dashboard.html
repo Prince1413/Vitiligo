@@ -1,0 +1,402 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Dashboard â€” VitaCare AI</title>
+  <meta name="description" content="Your personalized vitiligo health dashboard â€” track VASI scores, mental wellbeing, and holistic trends in one place." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/inner-page.css">
+  <script src="js/theme.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.2/dist/chart.umd.min.js"></script>
+</head>
+<body>
+
+  <!-- â”€â”€ Navigation â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ -->
+  <nav class="nav" role="navigation" aria-label="Main navigation">
+    <div class="nav-container">
+      <a href="index.html" class="nav-brand" aria-label="VitaCare AI home">
+        <div class="nav-logo" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M12 2C6.48 2 2 6.48 2 12C2 17.52 6.48 22 12 22C17.52 22 22 17.52 22 12C22 6.48 17.52 2 12 2Z" fill="white" fill-opacity="0.3"/><path d="M8 12C8 9.79 9.79 8 12 8C14.21 8 16 9.79 16 12C16 14.21 14.21 16 12 16" stroke="white" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="12" r="2" fill="white"/></svg>
+        </div>
+        <span class="nav-brand-name">VitaCare AI</span>
+      </a>
+      <div class="nav-links" role="list">
+        <a href="index.html" class="nav-link" role="listitem">Home</a>
+        <a href="dashboard.html" class="nav-link active" role="listitem">Dashboard</a>
+        <a href="scanner.html" class="nav-link" role="listitem">Scanner</a>
+        <a href="journal.html" class="nav-link" role="listitem">Journal</a>
+        <a href="privacy.html" class="nav-link" role="listitem">Privacy</a>
+      </div>
+      <div class="nav-actions">
+        <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+          <span class="theme-icon"></span>
+        </button>
+        <button class="dash-user-btn" id="userMenuBtn" aria-label="User menu" aria-haspopup="true" aria-expanded="false">
+          <div class="dash-user-avatar" id="navUserAvatar" aria-hidden="true">PR</div>
+          <span class="dash-user-name" id="navUserName">Prince</span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="user-dropdown" id="userDropdown" role="menu" style="display:none">
+          <a href="profile.html" class="dropdown-item" role="menuitem" id="dd-profile">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            My Profile
+          </a>
+          <a href="settings.html" class="dropdown-item" role="menuitem" id="dd-settings">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93l-1.41 1.41M4.93 4.93l1.41 1.41M4.93 19.07l1.41-1.41M19.07 19.07l-1.41-1.41M12 2v2M12 20v2M2 12h2M20 12h2"/></svg>
+            Settings
+          </a>
+          <div class="dropdown-divider" role="separator"></div>
+          <button class="dropdown-item dropdown-item-danger" id="logoutBtn" role="menuitem">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+            Sign Out
+          </button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- â”€â”€ Dashboard Layout â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ -->
+  <div class="dash-layout">
+
+    <!-- Sidebar -->
+    <aside class="dash-sidebar" role="complementary" aria-label="Dashboard navigation">
+      <nav class="sidebar-nav" aria-label="Sidebar navigation">
+        <a href="dashboard.html" class="sidebar-item sidebar-item-active" id="sidebar-overview">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+          <span>Overview</span>
+        </a>
+        <a href="scanner.html" class="sidebar-item" id="sidebar-scanner">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+          <span>AI Scanner</span>
+        </a>
+        <a href="journal.html" class="sidebar-item" id="sidebar-journal">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+          <span>Journal</span>
+        </a>
+        <a href="clinician.html" class="sidebar-item" id="sidebar-clinician">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          <span>Clinician</span>
+        </a>
+        <a href="history.html" class="sidebar-item" id="sidebar-history">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="12 8 12 12 14 14"/><path d="M3.05 11a9 9 0 1 0 .5-4"/><polyline points="3 7 3 11 7 11"/></svg>
+          <span>History</span>
+        </a>
+        <div class="sidebar-divider" aria-hidden="true"></div>
+        <a href="privacy.html" class="sidebar-item" id="sidebar-privacy">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          <span>Privacy</span>
+        </a>
+        <a href="settings.html" class="sidebar-item" id="sidebar-settings">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93l-1.41 1.41M4.93 4.93l1.41 1.41M4.93 19.07l1.41-1.41M19.07 19.07l-1.41-1.41M12 2v2M12 20v2M2 12h2M20 12h2"/></svg>
+          <span>Settings</span>
+        </a>
+      </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="dash-main" id="main-content" role="main">
+      <!-- Adaptive Nudge Banner -->
+      <div class="nudge-banner gentle dash-nudge animate-fadeIn" role="alert" aria-live="polite" id="adaptiveNudge">
+        <div class="nudge-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--color-primary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+        </div>
+        <div class="nudge-content">
+          <p class="nudge-title" id="nudgeGreeting">Good evening, Prince âœ¨</p>
+          <p class="nudge-text">Your VASI score has improved 18% this month â€” your consistency is really paying off. Your journal today also sounded encouraging. Keep going!</p>
+        </div>
+        <button class="nudge-close" aria-label="Dismiss nudge" onclick="this.closest('.dash-nudge').style.display='none'">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+
+      <!-- Page Header -->
+      <div class="dash-page-header">
+        <div>
+          <h1 class="heading-2">Your Health Overview</h1>
+          <p class="dash-date" id="currentDate"><span class="text-muted">Last updated:</span> Today, loading...</p>
+        </div>
+        <div class="dash-header-actions">
+          <button class="btn btn-ghost btn-sm" id="exportBtn" aria-label="Export report">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            Export Report
+          </button>
+          <a href="scanner.html" class="btn btn-primary btn-sm" id="new-scan-btn">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+            New Scan
+          </a>
+        </div>
+      </div>
+
+      <!-- KPI Stats Row -->
+      <div class="stats-row-grid" role="list" aria-label="Key health metrics">
+        <div class="stat-card dash-stat" role="listitem" id="stat-vasi">
+          <div class="stat-header">
+            <div class="stat-icon stat-icon-primary" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M8 12h8M12 8v8"/></svg>
+            </div>
+            <span class="stat-change positive" id="vasiChange">â†“ 18%</span>
+          </div>
+          <div class="stat-value" id="vasiStatVal">2.4</div>
+          <div class="stat-label">VASI Score (Current)</div>
+          <div class="progress-track mt-2">
+            <div class="progress-fill" id="vasiProgress" style="width:0%" aria-valuenow="24" aria-valuemin="0" aria-valuemax="100" role="progressbar"></div>
+          </div>
+          <p class="stat-hint">Lower is better Â· Target &lt;2.0</p>
+        </div>
+
+        <div class="stat-card dash-stat" role="listitem" id="stat-wellbeing">
+          <div class="stat-header">
+            <div class="stat-icon stat-icon-accent" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+            </div>
+            <span class="stat-change positive" id="wellbeingChange">â†‘ 12pt</span>
+          </div>
+          <div class="stat-value" id="wellbeingStatVal" style="background: linear-gradient(135deg, #4ECDC4, #6C63FF); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip:text;">78</div>
+          <div class="stat-label">Mental Wellbeing Score</div>
+          <div class="progress-track mt-2">
+            <div class="progress-fill" id="wellbeingProgress" style="width:0%; background: linear-gradient(90deg, #4ECDC4, #6C63FF);" aria-valuenow="78" aria-valuemin="0" aria-valuemax="100" role="progressbar"></div>
+          </div>
+          <p class="stat-hint">PHQ-9 derived Â· Last journal: Today</p>
+        </div>
+
+        <div class="stat-card dash-stat" role="listitem" id="stat-streak">
+          <div class="stat-header">
+            <div class="stat-icon stat-icon-warm" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+            </div>
+            <span class="badge badge-success" id="streakBadge">Personal Best</span>
+          </div>
+          <div class="stat-value" id="streakStatVal" style="background: linear-gradient(135deg, #F5A623, #FF6B8A); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip:text;">21</div>
+          <div class="stat-label">Day Streak</div>
+          <div class="streak-dots mt-2" id="streakDots" aria-label="Last 7 days activity" role="img">
+            <div class="streak-dot active" aria-label="Active"></div>
+            <div class="streak-dot active" aria-label="Active"></div>
+            <div class="streak-dot active" aria-label="Active"></div>
+            <div class="streak-dot active" aria-label="Active"></div>
+            <div class="streak-dot active" aria-label="Active"></div>
+            <div class="streak-dot active" aria-label="Active"></div>
+            <div class="streak-dot active" aria-label="Active"></div>
+          </div>
+          <p class="stat-hint">Daily scans + journals this week</p>
+        </div>
+
+        <div class="stat-card dash-stat" role="listitem" id="stat-dlqi">
+          <div class="stat-header">
+            <div class="stat-icon stat-icon-privacy" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19v-6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2a2 2 0 0 0 2-2zm0 0V9a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v10m-6 0a2 2 0 0 0 2 2h2a2 2 0 0 0 2-2m0 0V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-2a2 2 0 0 1-2-2z"/></svg>
+            </div>
+            <span class="stat-change positive" id="dlqiChange">â†“ 4pts</span>
+          </div>
+          <div class="stat-value" id="dlqiStatVal" style="background: linear-gradient(135deg, #2DD4AE, #4ECDC4); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip:text;">8</div>
+          <div class="stat-label">DLQI Score</div>
+          <div class="progress-track mt-2">
+            <div class="progress-fill" id="dlqiProgress" style="width:0%; background: linear-gradient(90deg, #2DD4AE, #4ECDC4);" aria-valuenow="27" aria-valuemin="0" aria-valuemax="100" role="progressbar"></div>
+          </div>
+          <p class="stat-hint">Life quality impact Â· Lower is better</p>
+        </div>
+      </div>
+
+      <!-- Data Fusion Chart - The Core Element -->
+      <section class="dash-chart-section card" aria-labelledby="fusion-chart-heading">
+        <div class="chart-header">
+          <div>
+            <h2 id="fusion-chart-heading" class="heading-3">Data Fusion Timeline</h2>
+            <p class="chart-subtitle">VASI score progression mapped against mental wellbeing â€” revealing the mind-skin connection</p>
+          </div>
+          <div class="chart-controls" role="group" aria-label="Chart time range">
+            <button class="chart-tab chart-tab-active" id="chart-tab-1m" data-range="1m" aria-pressed="true">1M</button>
+            <button class="chart-tab" id="chart-tab-3m" data-range="3m" aria-pressed="false">3M</button>
+            <button class="chart-tab" id="chart-tab-6m" data-range="6m" aria-pressed="false">6M</button>
+            <button class="chart-tab" id="chart-tab-1y" data-range="1y" aria-pressed="false">1Y</button>
+          </div>
+        </div>
+        <div class="chart-canvas-wrap">
+          <canvas id="fusionChart" role="img" aria-label="Dual-axis chart showing VASI score and mental wellbeing trends over time"></canvas>
+        </div>
+        <div class="chart-legend" role="list" aria-label="Chart legend">
+          <div class="legend-item" role="listitem">
+            <div class="legend-dot" style="background: var(--color-primary)" aria-hidden="true"></div>
+            <span>VASI Score (left axis)</span>
+          </div>
+          <div class="legend-item" role="listitem">
+            <div class="legend-dot" style="background: var(--color-accent)" aria-hidden="true"></div>
+            <span>Wellbeing Score (right axis)</span>
+          </div>
+          <div class="legend-item" role="listitem">
+            <div class="legend-dot" style="background: var(--color-secondary)" aria-hidden="true"></div>
+            <span>DLQI Score (left axis)</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Bottom Row: Body Map + Journal + Actions -->
+      <div class="dash-bottom-row">
+
+        <!-- Body Map Mini -->
+        <section class="card dash-bodymap-card" aria-labelledby="bodymap-heading">
+          <div class="card-header-row">
+            <h2 id="bodymap-heading" class="heading-3">Lesion Map</h2>
+            <a href="scanner.html" class="btn btn-ghost btn-sm" id="update-map-btn">Update â†’</a>
+          </div>
+          <div class="bodymap-wrap">
+            <svg class="bodymap-svg" viewBox="0 0 120 280" aria-label="Human body silhouette showing lesion locations" role="img">
+              <!-- Body silhouette -->
+              <ellipse cx="60" cy="26" rx="18" ry="20" fill="var(--bodymap-skin)" class="body-part"/>
+              <rect x="42" y="44" width="36" height="70" rx="8" fill="var(--bodymap-skin)" class="body-part"/>
+              <rect x="14" y="46" width="26" height="60" rx="8" fill="var(--bodymap-skin)" class="body-part"/>
+              <rect x="80" y="46" width="26" height="60" rx="8" fill="var(--bodymap-skin)" class="body-part"/>
+              <rect x="44" y="112" width="14" height="80" rx="6" fill="var(--bodymap-skin)" class="body-part"/>
+              <rect x="62" y="112" width="14" height="80" rx="6" fill="var(--bodymap-skin)" class="body-part"/>
+              <rect x="40" y="190" width="16" height="70" rx="6" fill="var(--bodymap-skin)" class="body-part"/>
+              <rect x="64" y="190" width="16" height="70" rx="6" fill="var(--bodymap-skin)" class="body-part"/>
+              <!-- Lesion overlays (vitiligo patches) -->
+              <ellipse cx="60" cy="22" rx="8" ry="6" fill="rgba(255,255,255,0.6)" class="lesion-patch" data-region="head" role="button" tabindex="0" aria-label="Head lesion area: mild"/>
+              <ellipse cx="55" cy="65" rx="10" ry="7" fill="rgba(255,255,255,0.55)" class="lesion-patch" data-region="chest" role="button" tabindex="0" aria-label="Chest lesion area: moderate"/>
+              <ellipse cx="22" cy="80" rx="7" ry="5" fill="rgba(255,255,255,0.5)" class="lesion-patch" data-region="left-arm" role="button" tabindex="0" aria-label="Left arm lesion: mild"/>
+              <ellipse cx="48" cy="140" rx="6" ry="8" fill="rgba(255,255,255,0.45)" class="lesion-patch" data-region="left-leg" role="button" tabindex="0" aria-label="Left leg lesion: mild"/>
+            </svg>
+            <div class="bodymap-legend">
+              <div class="bodymap-legend-item">
+                <span class="bodymap-dot bodymap-dot-high"></span>
+                High activity
+              </div>
+              <div class="bodymap-legend-item">
+                <span class="bodymap-dot bodymap-dot-mid"></span>
+                Moderate
+              </div>
+              <div class="bodymap-legend-item">
+                <span class="bodymap-dot bodymap-dot-low"></span>
+                Mild
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Recent Journal Entries -->
+        <section class="card dash-journal-card" aria-labelledby="journal-preview-heading">
+          <div class="card-header-row">
+            <h2 id="journal-preview-heading" class="heading-3">Recent Journal</h2>
+            <a href="journal.html" class="btn btn-ghost btn-sm" id="view-all-journal-btn">View All â†’</a>
+          </div>
+          <div class="journal-entries">
+            <article class="journal-entry" id="journal-entry-1">
+              <div class="entry-meta">
+                <span class="entry-date">Today, 7:42 PM</span>
+                <span class="badge badge-success entry-mood">Good</span>
+              </div>
+              <p class="entry-preview">Felt really positive today. The new treatment seems to be working on my chest and I noticed the patch is lighter than last week. Reminded myself that healing takes...</p>
+              <div class="entry-sentiment">
+                <div class="sentiment-bar">
+                  <div class="sentiment-fill sentiment-positive" style="width:80%"></div>
+                </div>
+                <span class="sentiment-label">Positive sentiment</span>
+              </div>
+            </article>
+            <div class="divider"></div>
+            <article class="journal-entry" id="journal-entry-2">
+              <div class="entry-meta">
+                <span class="entry-date">Yesterday, 8:15 PM</span>
+                <span class="badge badge-warning entry-mood">Mixed</span>
+              </div>
+              <p class="entry-preview">Hard day at work â€” a colleague commented on my hands which caught me off guard. Felt self-conscious but then reminded myself of how far I've come. The community...</p>
+              <div class="entry-sentiment">
+                <div class="sentiment-bar">
+                  <div class="sentiment-fill sentiment-neutral" style="width:50%"></div>
+                </div>
+                <span class="sentiment-label">Mixed sentiment</span>
+              </div>
+            </article>
+            <div class="divider"></div>
+            <article class="journal-entry" id="journal-entry-3">
+              <div class="entry-meta">
+                <span class="entry-date">Apr 14, 9:01 PM</span>
+                <span class="badge badge-primary entry-mood">Hopeful</span>
+              </div>
+              <p class="entry-preview">Scheduled an appointment with my dermatologist. Really looking forward to showing her my progress charts from VitaCare. She'll be amazed by the consistency...</p>
+              <div class="entry-sentiment">
+                <div class="sentiment-bar">
+                  <div class="sentiment-fill sentiment-positive" style="width:75%"></div>
+                </div>
+                <span class="sentiment-label">Positive sentiment</span>
+              </div>
+            </article>
+          </div>
+          <a href="journal.html" class="btn btn-primary btn-sm dash-journal-cta" id="write-today-btn">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+            Write Today's Entry
+          </a>
+        </section>
+
+        <!-- Upcoming Actions -->
+        <section class="card dash-actions-card" aria-labelledby="upcoming-heading">
+          <div class="card-header-row">
+            <h2 id="upcoming-heading" class="heading-3">Upcoming</h2>
+          </div>
+          <div class="action-list" role="list">
+            <div class="action-item action-item-urgent" role="listitem" id="action-phq9">
+              <div class="action-icon action-icon-primary" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+              </div>
+              <div class="action-content">
+                <p class="action-title">PHQ-9 Assessment</p>
+                <p class="action-due">Due today</p>
+              </div>
+              <a href="journal.html" class="btn btn-primary btn-sm" id="action-phq9-btn">Start</a>
+            </div>
+
+            <div class="action-item" role="listitem" id="action-scan">
+              <div class="action-icon action-icon-accent" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+              </div>
+              <div class="action-content">
+                <p class="action-title">Weekly Skin Scan</p>
+                <p class="action-due">Tomorrow</p>
+              </div>
+              <a href="scanner.html" class="btn btn-ghost btn-sm" id="action-scan-btn">Schedule</a>
+            </div>
+
+            <div class="action-item" role="listitem" id="action-dlqi">
+              <div class="action-icon action-icon-warm" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg>
+              </div>
+              <div class="action-content">
+                <p class="action-title">Monthly DLQI Review</p>
+                <p class="action-due">In 4 days</p>
+              </div>
+              <button class="btn btn-ghost btn-sm" id="action-dlqi-btn">Remind</button>
+            </div>
+
+            <div class="action-item" role="listitem" id="action-appt">
+              <div class="action-icon action-icon-privacy" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+              </div>
+              <div class="action-content">
+                <p class="action-title">Dermatology Appointment</p>
+                <p class="action-due">Apr 22 Â· Dr. Chioma</p>
+              </div>
+              <button class="btn btn-ghost btn-sm" id="action-appt-btn">Prep</button>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+    <!-- Supabase SDK -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+  <script src="js/supabase-config.js"></script>
+  <script src="js/supabase-client.js"></script>
+  <script src="js/db.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/nav-common.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/dashboard.js"></script>
+  <script>Auth.requireAuth();</script>
+  <script src="js/onboarding.js"></script>
+</body>
+</html>
